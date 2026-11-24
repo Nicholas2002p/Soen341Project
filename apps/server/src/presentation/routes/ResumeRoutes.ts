@@ -21,3 +21,6 @@ resumeRoutes.get('/:id/file', authMiddleware, resumeController.download.bind(res
 
 // Delete a resume
 resumeRoutes.delete('/:id', authMiddleware, resumeController.delete.bind(resumeController));
+
+// AI feedback for resume
+resumeRoutes.post('/:id/feedback', authMiddleware, resumeController.feedback.bind(resumeController));
