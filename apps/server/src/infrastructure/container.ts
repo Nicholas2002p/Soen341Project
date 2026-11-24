@@ -27,6 +27,7 @@ import { SavedJobService } from '../application/services/SavedJobService.js';
 import { PdfTextExtractionService } from '../application/services/PdfTextExtractionService.js';
 import { GeminiAiService } from './ai/GeminiAiService.js';
 import { notificationService } from '../application/services/NotificationService.js';
+import { ResumeFeedbackService } from '../application/services/ResumeFeedbackService.js';
 
 // Initialize repositories, services, and other dependencies
 const userRepository = new PrismaUserRepository(prisma);
@@ -68,6 +69,12 @@ const pdfTextExtractionService = new PdfTextExtractionService();
 const aiService = new GeminiAiService();
 const savedJobService = new SavedJobService(savedJobRepository, jobRepository, notificationService);
 
+const resumeFeedbackService = new ResumeFeedbackService(
+    resumeService,
+    pdfTextExtractionService,
+    aiService
+);
+
 // Export the initialized services for use in other parts of the application
 export {
   userService,
@@ -82,4 +89,5 @@ export {
   pdfTextExtractionService,
   aiService,
   notificationService,
+  resumeFeedbackService,
 };
