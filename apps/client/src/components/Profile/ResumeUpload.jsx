@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../utils/Auth';
 import { UploadResumeApi, GetResumesApi, DownloadResumeApi, DeleteResumeApi } from '../../utils/Api';
 import ResumePreview from './ResumePreview';
+import ResumeFeedback from './ResumeFeedback';
 import './ResumeUpload.scss';
 
 /**
@@ -105,6 +106,13 @@ export default function ResumeUpload() {
                 </div>
 
                 {isOpen && <ResumePreview resume={resume} />}
+                {resume.fileType === 'pdf' && (
+                  <ResumeFeedback
+                    key={`${resume.id}-${token}`}
+                    resumeId={resume.id}
+                    token={token}
+                  />
+                )}
               </li>
             );
           })}
