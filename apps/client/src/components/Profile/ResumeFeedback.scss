@@ -1,0 +1,69 @@
+.resume-feedback {
+    margin-top: 12px;
+    padding: 15px;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+
+    .resume-feedback-notice {
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.8;
+    }
+
+    .resume-feedback-button {
+        background-color: #2563eb;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.2s;
+
+        &:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    .resume-feedback-result {
+        margin-top: 15px;
+        padding: 15px;
+        background-color: #f8fafc;
+        color: #1f2937;
+        border-radius: 6px;
+        border: 1px solid #dce1e7;
+
+        h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+    }
+
+    .resume-feedback-text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .resume-feedback-error {
+        color: #dc2626;
+        margin-top: 10px;
+    }
+
+    .resume-feedback-loading {
+        font-style: italic;
+        margin-top: 10px;
+    }
+
+    .resume-feedback-disclaimer {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 15px;
+    }
+}
