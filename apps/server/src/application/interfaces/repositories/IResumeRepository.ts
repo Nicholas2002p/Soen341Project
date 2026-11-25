@@ -1,4 +1,5 @@
 import type { Resume } from '../../../domain/entities/Resume.js';
+import type { ResumeFeedback } from '../../../domain/entities/ResumeFeedback.js';
 
 export interface CreateResumeData {
     userId: number; // Owner of the resume
@@ -21,4 +22,10 @@ export interface IResumeRepository {
 
     //check if a resume was used in at least one job application
     isUsedInApplication(id: number): Promise<boolean>;
+
+    //retrieve saved AI feedback for an owned resume.
+    getFeedback(userId: number, resumeId: number): Promise<ResumeFeedback>;
+
+    //save newly generated AI feedback.
+    saveFeedback(userId: number, resumeId: number, feedback: string): Promise<ResumeFeedback>;
 }
