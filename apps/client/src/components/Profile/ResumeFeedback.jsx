@@ -1,52 +1,100 @@
 import { useEffect, useRef, useState } from 'react';
-import { GetResumeFeedbackApi } from '../../utils/Api';
+
+import {
+    GetResumeFeedbackApi,
+    GenerateResumeFeedbackApi,
+} from '../../utils/Api';
 
 import './ResumeFeedback.scss';
 
 export default function ResumeFeedback({ resumeId, token }) {
-    const [feedback, setFeedback] = useState('');
-    const [loading, setLoading] = useState(false);
+
+    const [feedback, setFeedback] = useState(null);
+    const [generatedAt, setGeneratedAt] = useState(null);
+
+    const [loading, setLoading] = useState(true);
+    const [generating, setGenerating] = useState(false);
+
     const [errorMessage, setErrorMessage] = useState('');
 
-    const request = useRef(null);
+    const generationRequest = useRef(null);
 
+    // Retrieve previously saved feedback when the component mounts.
     useEffect(() => {
-        return () => request.current?.abort();
-    }, []);
+        const controller = new AbortController();
 
+        const loadFeedback = async () => {
+            setLoading(true);
+            setErrorMessage('');
+            setFeedback(null);
+            setGeneratedAt(null);
+
+            try {
+                const result = await GetResumeFeedbackApi(
+                    resumeId,
+                    token,
+                    controller.signal
+                );
+
+                if (!controller.signal.aborted) {
+                    setFeedback(result.feedback);
+                    setGeneratedAt(result.generatedAt);
+                }
+
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    setErrorMessage(error.message);
+                }
+
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadFeedback();
+
+        return () => {
+            controller.abort();
+            generationRequest.current?.abort();
+            generationRequest.current = null;
+        };
+    }, [resumeId, token]);
+
+    // Generate or regenerate feedback.
     const handleFeedback = async () => {
-        if (request.current) return;
+        if (loading || generationRequest.current) return;
 
         const controller = new AbortController();
-        request.current = controller;
+        generationRequest.current = controller;
 
-        setLoading(true);
+        setGenerating(true);
         setErrorMessage('');
-        setFeedback('');
+
+        // Do not clear existing feedback here.
 
         try {
-            const result = await GetResumeFeedbackApi(
+            const result = await GenerateResumeFeedbackApi(
                 resumeId,
                 token,
                 controller.signal
             );
 
             if (!controller.signal.aborted) {
-                setFeedback(result);
+                setFeedback(result.feedback);
+                setGeneratedAt(result.generatedAt);
             }
 
         } catch (error) {
             if (!controller.signal.aborted) {
-                setErrorMessage(
-                    error.message || 'Unable to generate resume feedback.'
-                );
+                setErrorMessage(error.message);
             }
 
         } finally {
-            request.current = null;
-
-            if (!controller.signal.aborted) {
-                setLoading(false);
+            if (generationRequest.current === controller) {
+                generationRequest.current = null;
+                setGenerating(false);
             }
         }
     };
@@ -54,47 +102,80 @@ export default function ResumeFeedback({ resumeId, token }) {
     return (
         <section className="resume-feedback">
 
+            <h3>AI Resume Feedback</h3>
+
             <p className="resume-feedback-notice">
                 Requesting feedback sends extracted resume text
-                to Google Gemini. Review AI-generated suggestions
-                before modifying your resume.
+                to Google Gemini.
             </p>
 
-            <button
-                type="button"
-                className="resume-feedback-button"
-                disabled={loading}
-                onClick={handleFeedback}
-            >
-                {loading
-                    ? 'Generating feedback...'
-                    : 'Get AI Feedback'}
-            </button>
-
-            {loading && (
-                <p className="resume-feedback-loading" role="status">
-                    Analyzing your resume. Please wait...
+            {loading ? (
+                <p role="status">
+                    Loading saved feedback...
                 </p>
-            )}
+            ) : (
+                <>
 
-            {errorMessage && (
-                <p className="resume-feedback-error" role="alert">
-                    {errorMessage}
-                </p>
-            )}
+                    {generatedAt && (
+                        <p className="resume-feedback-date">
+                            Last generated:{' '}
+                            {new Date(generatedAt).toLocaleString()}
+                        </p>
+                    )}
 
-            {feedback && (
-                <div className="resume-feedback-result" aria-live="polite">
-                    <h3>AI Resume Feedback</h3>
+                    <button
+                        type="button"
+                        className="resume-feedback-button"
+                        disabled={generating}
+                        onClick={handleFeedback}
+                    >
+                        {generating
+                            ? 'Generating feedback...'
+                            : feedback
+                                ? 'Regenerate Feedback'
+                                : 'Generate AI Feedback'}
+                    </button>
 
-                    <div className="resume-feedback-text">
-                        {feedback}
-                    </div>
+                    {generating && (
+                        <p
+                            className="resume-feedback-loading"
+                            role="status"
+                        >
+                            Analyzing your resume...
+                        </p>
+                    )}
 
-                    <p className="resume-feedback-disclaimer">
-                        AI-generated suggestions may contain inaccuracies.
-                    </p>
-                </div>
+                    {errorMessage && (
+                        <p
+                            className="resume-feedback-error"
+                            role="alert"
+                        >
+                            {errorMessage}
+
+                            {feedback && (
+                                <> Previous feedback has been retained.</>
+                            )}
+                        </p>
+                    )}
+
+                    {feedback && (
+                        <div
+                            className="resume-feedback-result"
+                            aria-live="polite"
+                        >
+                            <div className="resume-feedback-text">
+                                {feedback}
+                            </div>
+
+                            <p className="resume-feedback-disclaimer">
+                                AI-generated suggestions may contain
+                                inaccuracies. Review them before making
+                                changes to your resume.
+                            </p>
+                        </div>
+                    )}
+
+                </>
             )}
 
         </section>
