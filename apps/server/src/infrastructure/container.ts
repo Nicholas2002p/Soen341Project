@@ -72,7 +72,8 @@ const savedJobService = new SavedJobService(savedJobRepository, jobRepository, n
 const resumeFeedbackService = new ResumeFeedbackService(
     resumeService,
     pdfTextExtractionService,
-    aiService
+    aiService,
+    resumeRepository
 );
 
 // Export the initialized services for use in other parts of the application

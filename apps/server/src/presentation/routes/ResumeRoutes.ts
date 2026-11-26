@@ -24,3 +24,6 @@ resumeRoutes.delete('/:id', authMiddleware, resumeController.delete.bind(resumeC
 
 // AI feedback for resume
 resumeRoutes.post('/:id/feedback', authMiddleware, resumeController.feedback.bind(resumeController));
+
+// Get previously generated feedback
+resumeRoutes.get('/:id/feedback',authMiddleware,resumeController.getFeedback.bind(resumeController));

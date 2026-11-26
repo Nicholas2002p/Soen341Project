@@ -116,7 +116,7 @@ export class ResumeController {
             const resumeId = parseResumeId(req);
 
             //NOTE - Generate feedback using the application service
-            const feedback = await resumeFeedbackService.generateFeedback(
+            const result = await resumeFeedbackService.generateFeedback(
                 user.id,
                 resumeId
             );
@@ -124,7 +124,7 @@ export class ResumeController {
             //NOTE - Avoid caching sensitive information
             res.set('Cache-Control', 'no-store');
 
-            res.status(200).json({ feedback });
+            res.status(200).json(result);
 
         } catch (error: unknown) {
 
@@ -154,6 +154,30 @@ export class ResumeController {
                 error,
                 res,
                 'Resume feedback could not be generated. Please try again.'
+            );
+        }
+    }
+
+    //NOTE - gets existing feedback
+    async getFeedback(req: Request, res: Response): Promise<void> {
+        try {
+            const user = res.locals.user as PublicUser;
+            const resumeId = parseResumeId(req);
+
+            const result = await resumeFeedbackService.getFeedback(
+                user.id,
+                resumeId
+            );
+
+            res.set('Cache-Control', 'no-store');
+
+            res.status(200).json(result);
+
+        } catch (error: unknown) {
+            handleResumeError(
+                error,
+                res,
+                'Resume feedback could not be loaded.'
             );
         }
     }
