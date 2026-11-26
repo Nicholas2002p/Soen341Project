@@ -5,6 +5,8 @@ import type { IAiService } from '../interfaces/services/IAiService.js';
 
 import { PdfTextExtractionError } from '../../domain/errors/PdfTextExtractionError.js';
 import { AiServiceError } from '../../domain/errors/AiServiceError.js';
+import type { IResumeRepository } from '../interfaces/repositories/IResumeRepository.js';
+import type { ResumeFeedback } from '../../domain/entities/ResumeFeedback.js';
 
 const MAX_RESUME_TEXT_LENGTH = 20000;
 
@@ -13,12 +15,10 @@ export class ResumeFeedbackService implements IResumeFeedbackService {
         private readonly resumeService: Pick<IResumeService, 'getFile'>,
         private readonly pdfTextExtractionService: IPdfTextExtractionService,
         private readonly aiService: IAiService,
-    ) {}
+        private readonly resumeRepository: Pick<IResumeRepository, 'getFeedback' | 'saveFeedback'>,
+    ) { }
 
-    async generateFeedback(
-        userId: number,
-        resumeId: number
-    ): Promise<string> {
+    async generateFeedback(userId: number, resumeId: number): Promise<ResumeFeedback> {
 
         const file = await this.resumeService.getFile(userId, resumeId);
 
@@ -53,7 +53,12 @@ export class ResumeFeedbackService implements IResumeFeedbackService {
             );
         }
 
-        return feedback.trim();
+        //NOTE - Save the feedback only after successful generation.
+        return this.resumeRepository.saveFeedback(userId, resumeId, feedback.trim());
+    }
+
+    async getFeedback(userId: number, resumeId: number): Promise<ResumeFeedback> {
+        return this.resumeRepository.getFeedback(userId, resumeId);
     }
 }
 
