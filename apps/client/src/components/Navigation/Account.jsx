@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from "../../utils/Auth";
 import { googleLogout } from "@react-oauth/google";
-import { LogOutApi } from "../../utils/Api";
+import { GetProfileApi, LogOutApi } from "../../utils/Api";
+import { getApiUrl } from "../../utils/apiConfig";
 
 import NotificationToggle, {
   UnregisterStoredPushInstallation,
@@ -12,16 +14,17 @@ import NotificationCenter from "../Notifications/NotificationCenter";
  * Account
  * component shows the profile picture + name of the signed in user
  * 
+ * @param {string} [profileURL] - newer profile picture to show (the profile page passes it after an upload)
  * @returns the account component 
  */
-export default function Account() {
+export default function Account({ profileURL }) {
   const navigate = useNavigate();
   const { token, setToken } = useAuth();
 
   return (
     <section className="account">
       {!token && <SignIn />}
-      {token && <SignedIn navigate={navigate} setToken={setToken} token={token} />}
+      {token && <SignedIn navigate={navigate} setToken={setToken} token={token} profileURL={profileURL} />}
 
     </section>
   );
@@ -44,16 +47,16 @@ function SignIn() {
 /**
  * Signed In 
  * will show that the user is signed in
- * Name display will be shown in sprint 2
  * 
  * @param {Function} setToken 
  * @returns the signed in component
  */
-function SignedIn({ navigate, setToken, token }) {
+function SignedIn({ navigate, setToken, token, profileURL }) {
   return (
     <>
       <NotificationCenter token={token} />
       <NotificationToggle token={token} />
+      <ProfileLink token={token} profileURL={profileURL} />
 
       <a onClick={async () => {
         await UnregisterStoredPushInstallation(token);
@@ -65,4 +68,49 @@ function SignedIn({ navigate, setToken, token }) {
 
     </>
   )
+}
+
+/**
+ * Profile Link
+ * shows the profile picture and name of the signed in user, clicking it opens the profile page
+ * 
+ * @param {string} token - session token of the signed in user
+ * @param {string} [profileURL] - newer profile picture to show instead of the saved one
+ * @returns the profile link component
+ */
+function ProfileLink({ token, profileURL }) {
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    const getProfile = async () => {
+      const data = await GetProfileApi(token);
+      if (!data) return;
+      setProfile(data.profile);
+    };
+    getProfile();
+  }, [token]);
+
+  if (!profile) return null;
+
+  const picture = profileURL ?? profile.profileURL;
+  const name = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
+
+  return (
+    <Link to="/profile" className="account-profile">
+      {picture && <img src={toImageUrl(picture)} alt="" />}
+      <span>{name}</span>
+    </Link>
+  );
+}
+
+// HELPERS
+
+/**
+ * the server sends the default picture as a path like /uploads/..., so it needs the server address in front
+ * 
+ * @param {string} url - profile picture url or path
+ * @returns a url the browser can load
+ */
+function toImageUrl(url) {
+  return url.startsWith("/") && !url.startsWith("//") ? getApiUrl(url) : url;
 }
