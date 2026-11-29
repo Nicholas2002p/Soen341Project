@@ -68,7 +68,7 @@ export default function Login() {
                     <section>
                         Don't have an account?
                         
-                        <Link className="cursor" to='/registration'>  Register </Link>
+                        <Link id="cursor" to='/registration'> Register </Link>
                     </section>
 
                     <span className="error-text">
