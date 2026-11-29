@@ -56,7 +56,7 @@ export default function Registration() {
 
                     <section>
                         Already have an account?
-                        <Link className='cursor' to="/sign-in"> Sign in </Link>
+                        <Link id='cursor' to="/sign-in"> Sign in </Link>
                     </section>
                     <span className="error-text">
                         {errorMessage}

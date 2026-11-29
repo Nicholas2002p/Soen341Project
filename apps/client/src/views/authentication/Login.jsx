@@ -61,7 +61,7 @@ export default function Login() {
                     <section>
                         Don't have an account?
                         
-                        <Link className="cursor" to='/registration'> Register </Link>
+                        <Link id="cursor" to='/registration'> Register </Link>
                     </section>
                     <button type="button" className="cursor" onClick={requestForgotPassword} disabled={sendingForgotPassword}>
                         {sendingForgotPassword ? 'Sending...' : 'Forgot password?'}
