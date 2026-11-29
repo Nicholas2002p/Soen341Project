@@ -8,3 +8,7 @@ html, body, #root {
   height: 100%;
   width: 100%;
 }
+
+a, a:visited, a:hover {
+  color: black;
+}

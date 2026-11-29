@@ -7,11 +7,10 @@ export function useSavedJobs(jobId) {
     const [isSaved, setIsSaved] = useState(false);
     const [isPending, setIsPending] = useState(false);
 
-    
     useEffect(() => {
         async function checkSaved() {
             const saved = await GetSavedJobsApi(token);
-            setIsSaved(saved.some((job) => job.jobId === jobId));
+            setIsSaved(saved.some((job) => job.jobId === +jobId));
         }
 
         checkSaved();
