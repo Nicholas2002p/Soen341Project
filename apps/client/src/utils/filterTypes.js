@@ -19,3 +19,9 @@ export const STATUS_OPTIONS = [
   { value: 'Offered', label: 'Offered' },
   { value: 'Rejected', label: 'Rejected' },
 ];
+
+export const appliedOptions = [
+  { value: "all", label: "All jobs" },
+  { value: "applied", label: "Applied" },
+  { value: "notApplied", label: "Not applied" },
+];
