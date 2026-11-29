@@ -93,7 +93,7 @@ function ApplicationMenu({ status, onChange }) {
   return (
     <section className='recruiter-application-menu'>
       <div className='application-menu'>
-        <h2> Application menu </h2>
+        <h2>Application Menu</h2>
         <div className='application-menu-options'>
           <button disabled={isFinal || status === 'Offered'} onClick={() => onChange("Offered")}> <div className='status offered'></div> Accept </button>
           <button disabled={isFinal || status === 'Under_Review'} onClick={() => onChange("Under_Review")}> <div className='status under_review'></div> Under Review </button>
