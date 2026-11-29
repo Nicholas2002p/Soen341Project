@@ -3,8 +3,6 @@ import { useAuth } from '../../utils/Auth';
 import {
   GetProfileApi,
   GetSavedJobsApi,
-  SendTestEmailApi,
-  SendTestNotificationApi,
 } from '../../utils/Api';
 import ProfileCard from '../../components/Profile/ProfileCard';
 import ProfileEdit from '../../components/Profile/ProfileEdit';
@@ -30,10 +28,6 @@ export default function Profile() {
   const [profileURL, setProfileURL] = useState(null);
   const [role, setRole] = useState('ROLE');
   const [desc, setDesc] = useState(null);
-  const [notificationMessage, setNotificationMessage] = useState('');
-  const [sendingNotification, setSendingNotification] = useState(false);
-  const [emailMessage, setEmailMessage] = useState('');
-  const [sendingTestEmail, setSendingTestEmail] = useState(false);
   
   useEffect(() => {
     if (!token) return;
@@ -59,36 +53,6 @@ export default function Profile() {
     getSavedJobs();
   }, [token, user?.role]);
 
-  const sendTestNotification = async () => {
-    setSendingNotification(true);
-    setNotificationMessage('');
-    try {
-      const sent = await SendTestNotificationApi(token);
-      setNotificationMessage(sent
-        ? 'Test notification sent.'
-        : 'Test notification could not be sent.');
-    } catch (error) {
-      console.error('Test notification failed:', error);
-      setNotificationMessage('Test notification could not be sent.');
-    } finally {
-      setSendingNotification(false);
-    }
-  };
-
-  const sendTestEmail = async () => {
-    setSendingTestEmail(true);
-    setEmailMessage('');
-    try {
-      await SendTestEmailApi(token);
-      setEmailMessage('A test email has been sent.');
-    } catch (error) {
-      console.error('Test email failed:', error);
-      setEmailMessage(error instanceof Error ? error.message : 'Test email could not be sent.');
-    } finally {
-      setSendingTestEmail(false);
-    }
-  };
-
   return (
     <main className="profilepage">
       <Nav profileURL={profileURL} />
@@ -111,20 +75,6 @@ export default function Profile() {
           { user?.role === "jobseeker" ? <SavedJobs savedJobs={savedJobs} /> : ""}
           
           <ResumeUpload />
-          <section className="notification-test">
-            <h2>Notifications</h2>
-            <button type="button" onClick={sendTestNotification} disabled={sendingNotification}>
-              {sendingNotification ? 'Sending...' : 'Send test notification'}
-            </button>
-            {notificationMessage && <p role="status">{notificationMessage}</p>}
-          </section>
-          <section className="email-actions">
-            <h2>Email</h2>
-            <button type="button" onClick={sendTestEmail} disabled={sendingTestEmail}>
-              {sendingTestEmail ? 'Sending...' : 'Send generic test email'}
-            </button>
-            {emailMessage && <p role="status">{emailMessage}</p>}
-          </section>
         </section>
       </section>
     </main>

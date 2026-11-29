@@ -4,10 +4,7 @@ import { useAuth } from "../../utils/Auth";
 import { googleLogout } from "@react-oauth/google";
 import { GetProfileApi, LogOutApi } from "../../utils/Api";
 import { getApiUrl } from "../../utils/apiConfig";
-
-import NotificationToggle, {
-  UnregisterStoredPushInstallation,
-} from "../Notifications/NotificationToggle";
+import { UnregisterStoredPushInstallation } from "../Notifications/NotificationToggle";
 import NotificationCenter from "../Notifications/NotificationCenter";
 
 /**
@@ -55,9 +52,7 @@ function SignedIn({ navigate, setToken, token, profileURL }) {
   return (
     <>
       <NotificationCenter token={token} />
-      <NotificationToggle token={token} />
       <ProfileLink token={token} profileURL={profileURL} />
-
       <a onClick={async () => {
         await UnregisterStoredPushInstallation(token);
         await LogOutApi(token);
