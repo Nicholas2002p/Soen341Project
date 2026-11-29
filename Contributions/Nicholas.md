@@ -26,3 +26,10 @@ fix search bug (5 min)
 Meeting logs
 
 
+Sprint 4 
+manage people to do their work (1.5 hrs)
+fix bugs(1.5 hrs)
+pair programming(2 hrs)
+made new filter(1.5 hrs)
+ui changes (1.5 hrs)
+Meeting logs
