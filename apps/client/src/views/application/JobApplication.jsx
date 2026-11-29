@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router';
-import { ApplyForJob, GetSpecificJobHistory } from '../../utils/Api';
+import { ApplyForJob, GetSpecificJobHistory, GetJobApi } from '../../utils/Api';
 import { useAuth } from '../../utils/Auth';
 
 import Job from '../../components/Job/Job';
@@ -12,17 +12,30 @@ export default function JobApplication({ job }) {
   const navigate = useNavigate();
   const { jobId } = useParams();
   const { token } = useAuth();
+  const [savedJob, setSavedJob] = useState(job);
   const [selectedResumeId, setSelectedResumeId] = useState(null);
   const [alreadyApplied, setAlreadyApplied] = useState(false);
 
   useEffect(() => {
+    const getJob = async () => {
+      const data = await GetJobApi(jobId);
+      if (!data) return;
+      setSavedJob(data);
+    };
+
     const SeeIfAlreadyApplied = async () => {
       const data = await GetSpecificJobHistory(jobId, token);
       if (!data) return;
       setAlreadyApplied(true);
     };
+
+    if (savedJob == null) {
+      getJob();
+    }
+
     SeeIfAlreadyApplied();
-  }, [token, job, jobId]);
+  }, [token, savedJob, jobId]);
+
 
   /**
    * on submition calls api to apply for job and sets boolean to true so they can not apply again if successful
@@ -46,7 +59,7 @@ export default function JobApplication({ job }) {
         </section>
 
         <section className='job-display'>
-          <Job page={"application"} job={job} navigate={navigate} />
+          <Job page={"application"} job={savedJob} navigate={navigate} />
         </section>
       </main>
     </section>
