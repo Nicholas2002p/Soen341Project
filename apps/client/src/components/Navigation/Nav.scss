@@ -10,7 +10,7 @@ nav {
   @include style.flex-align-justify(center, space-between);
   background-color: style.$main-blue;
   font-size: 20px;
-  padding-left: 20px;
+  padding: 0 20px;
 }
 
 .logo {
@@ -52,5 +52,25 @@ nav {
 
   a:visited {
     color: black;
+  }
+}
+
+// =========================== PROFILE PICTURE + NAME ===========================
+
+.account .account-profile {
+  @include style.flex-align-justify(center, null);
+  gap: 8px;
+  white-space: nowrap;
+  padding-right: 10px;
+  border-right: 2px solid white; // divider between the account and logout
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    @include style.width-height(40px, 40px);
+    padding: 0;
+    object-fit: cover;
   }
 }

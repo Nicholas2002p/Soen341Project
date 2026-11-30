@@ -3,6 +3,12 @@ import { useState } from 'react';
 import { ResetPasswordApi } from '../../utils/Api';
 import "./Registration.scss";
 
+/**
+ * Reset Password
+ * this is a helper component to display the password and password reset UI
+ * 
+ * @returns Password component with an eye that can open or close
+ */
 export default function PasswordReset() {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');

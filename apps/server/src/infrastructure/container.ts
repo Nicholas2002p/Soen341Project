@@ -28,6 +28,9 @@ import { PdfTextExtractionService } from '../application/services/PdfTextExtract
 import { GeminiAiService } from './ai/GeminiAiService.js';
 import { notificationService } from '../application/services/NotificationService.js';
 import { ResumeFeedbackService } from '../application/services/ResumeFeedbackService.js';
+import { ResumeAnalysisService } from '../application/services/ResumeAnalysisService.js';
+import { JobMatchingService } from '../application/services/JobMatchingService.js';
+import { AutoApplyService } from '../application/services/AutoApplyService.js';
 import { PrismaPasswordResetTokenRepository } from './repositories/PrismaPasswordResetTokenRepository.js';
 import { FileEmailTemplateLoader } from './email/FileEmailTemplateLoader.js';
 import { SendGridEmailService } from './email/SendGridEmailService.js';
@@ -87,6 +90,16 @@ const savedJobRepository = new PrismaSavedJobRepository(prisma);
 const pdfTextExtractionService = new PdfTextExtractionService();
 const aiService = new GeminiAiService();
 const savedJobService = new SavedJobService(savedJobRepository, jobRepository, notificationService);
+const resumeAnalysisService = new ResumeAnalysisService(aiService);
+const jobMatchingService = new JobMatchingService(aiService);
+const autoApplyService = new AutoApplyService(
+  resumeService,
+  pdfTextExtractionService,
+  resumeAnalysisService,
+  jobService,
+  jobMatchingService,
+  applicationService,
+);
 
 const resumeFeedbackService = new ResumeFeedbackService(
     resumeService,
@@ -110,5 +123,6 @@ export {
   aiService,
   notificationService,
   resumeFeedbackService,
+  autoApplyService,
   userPreferenceService,
 };

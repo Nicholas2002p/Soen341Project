@@ -73,16 +73,17 @@ export async function LogInApi(email, password, setErrorMessage, setToken, setUs
  * @param {*} setErrorMessage
  * @param {*} setToken
  * @param {*} setUser
+ * @param {*} role - "jobseeker" or "recruiter", only used the first time this Google account logs in
  * @returns true if response ok
  */
-export async function GoogleLogInApi(credential, setErrorMessage, setToken, setUser) {
+export async function GoogleLogInApi(credential, setErrorMessage, setToken, setUser, role) {
     try {
         const response = await fetch(getApiUrl("/api/auth/google"), {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ token: credential }),
+            body: JSON.stringify({ token: credential, role }),
         });
 
         const data = await response.json();
@@ -1274,6 +1275,36 @@ export async function GetAnalyticsApi(token) {
         return [];
     }
 }
+
+/**
+ * asks the server to compare a PDF resume with the open jobs and apply to the best matches with AI
+ * @param {*} resumeId - id of one of the user's PDF resumes
+ * @param {*} token
+ * @returns { result, error } where result has reviewedJobCount, appliedCount and the applied jobs
+ */
+export async function AutoApplyApi(resumeId, token) {
+    try {
+        const response = await fetch(getApiUrl("/api/applications/auto-apply"), {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ resumeId: Number(resumeId) }),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            return { result: null, error: data.message ?? "Auto apply failed. Please try again." };
+        }
+
+        return { result: data, error: null };
+    } catch (error) {
+        console.error(error);
+        return { result: null, error: "Auto apply failed. Make sure the server is running." };
+    }
+}
+
 /**
  * Returns the resume of the application
  * /api/applications/:id/resume id of the application

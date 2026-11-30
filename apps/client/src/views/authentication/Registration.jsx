@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Password from '../../components/Registration/Password';
 import { useAuth } from '../../utils/Auth';
 import { RegisterApi } from '../../utils/Api';
+import GoogleSignIn from '../../components/Registration/google';
 
 import "./Registration.scss";
 
@@ -54,15 +55,17 @@ export default function Registration() {
                         <input  type="checkbox" name="role" checked={checked} onChange={() => setChecked(prev => !prev)}/>
                     </div>
 
-                    <section>
-                        Already have an account?
-                        <Link id='cursor' to="/sign-in"> Sign in </Link>
-                    </section>
                     <span className="error-text">
                         {errorMessage}
                     </span>
                 
                     <button className="register-btn" onClick={() => {  RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, checked, setUser, navigate) } }> Register </button>
+                    <GoogleSignIn setToken={setToken} setUser={setUser} role={checked ? "recruiter" : "jobseeker"} />
+                    
+                    <section>
+                        Already have an account?
+                        <Link id='cursor' to="/sign-in"> Sign in </Link>
+                    </section>
                 </section>
             </main>
         </section>

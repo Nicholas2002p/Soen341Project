@@ -1,0 +1,115 @@
+.auto-apply-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: black;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.auto-apply-button:hover {
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.auto-apply-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  width: min(420px, 90vw);
+  height: 100vh;
+  background: white;
+  box-shadow: -4px 0 18px rgba(0, 0, 0, 0.18);
+  overflow-y: auto;
+  font-size: 16px;
+  cursor: default;
+}
+
+.auto-apply-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ddd;
+
+  h2 {
+    margin: 0;
+  }
+
+  button {
+    border: 0;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.auto-apply-content {
+  padding: 8px 20px 20px;
+}
+
+.auto-apply-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.auto-apply-start {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #1769aa;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.auto-apply-start:hover:not(:disabled) {
+  background: #12558a;
+}
+
+.auto-apply-start:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.auto-apply-status {
+  color: #666;
+}
+
+.auto-apply-error {
+  color: #b00020;
+}
+
+.auto-apply-result {
+  ul {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  span {
+    color: #333;
+    font-size: 14px;
+  }
+}
