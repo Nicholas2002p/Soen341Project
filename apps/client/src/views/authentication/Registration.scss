@@ -50,11 +50,46 @@
   margin-top: 20px;
   margin-bottom: 10px;
 }
-.cursor{
+
+#cursor{
   cursor: pointer;
   color: rgb(218, 8, 106);
 }
 
 .recruiter {
   @include style.flex-dir-justify(row, flex-start);
+}
+
+.forgot-password {
+  align-self: center;
+  background: none;
+  border: none;
+}
+
+.google-signin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-form {
+  justify-content: center;
+  gap: 12px;
+  padding: 0px 10px;
+  box-sizing: border-box;
+}
+
+.login-form .password {
+  flex: none;
+  margin: 0 0 30px 0;
+}
+.login-form-inside {
+  flex: none;
+  margin: 0 0 15px 0;
+}
+
+
+.login-form .forgot-password {
+  align-self: center;
+  padding: 0;
 }
