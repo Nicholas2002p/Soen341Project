@@ -4,6 +4,7 @@ All commits
 - Sprint 1: https://github.com/Nicholas2002p/Soen341Project/commits/sprint-1/?author=mags-2121
 - Sprint 2: https://github.com/Nicholas2002p/Soen341Project/commits/sprint-2/?author=mags-2121
 - Sprint 3: https://github.com/Nicholas2002p/Soen341Project/commits/ai-auto-apply/?author=mags-2121
+- Sprint 4: https://github.com/Nicholas2002p/Soen341Project/commits/sprint-4/?author=mags-2121
 
 All PRs
 https://github.com/Nicholas2002p/Soen341Project/pulls?q=is%3Apr+author%3Amags-2121
@@ -43,4 +44,16 @@ Sprint 2 total: 13 hrs
 
 Sprint 3 total: 8 hrs
 
-Overall total: 32.5 hrs
+## Sprint 4
+- Keep the user logged in after a page refresh: session token saved in the browser, user restored with GET /api/auth/me, token only removed on a 401 (2 hrs)
+- Choose job seeker or recruiter on the first Google sign-in: role sent with the Google token, admin refused on the server,(PR#166) (3 hrs)
+- AutoApplyService: applies to the jobs with a score of 70 or more (max 10), skips jobs already applied to, only job seekers and PDF resumes (PR#160) (2 hrs)
+- POST /api/applications/auto-apply route and controller, clean 502 error when Gemini is not available (PR#160) (1 hr)
+- Unit tests for the auto apply service with fake services, fixed the job test data after sprint-4 changes (PR#160) (1.5 hrs)
+- Tested the feature for real with Gemini, switched the model to gemini-3.5-flash-lite, made a test resume (PR#160) (1.5 hrs)
+- Auto apply UI: section on the Jobs page, then moved to a side panel (PR#160) (2.5 hrs)
+- fixed the conflicts (container.ts, Api.jsx, JobSearch.jsx, React Router changes) (2 hrs)
+
+Sprint 4 total: 15.5 hrs
+
+Overall total: 48 hrs
