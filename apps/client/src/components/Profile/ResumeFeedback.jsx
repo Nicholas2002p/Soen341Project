@@ -19,7 +19,6 @@ export default function ResumeFeedback({ resumeId, token }) {
 
     const generationRequest = useRef(null);
 
-    // Retrieve previously saved feedback when the component mounts.
     useEffect(() => {
         const controller = new AbortController();
 
@@ -62,7 +61,6 @@ export default function ResumeFeedback({ resumeId, token }) {
         };
     }, [resumeId, token]);
 
-    // Generate or regenerate feedback.
     const handleFeedback = async () => {
         if (loading || generationRequest.current) return;
 
@@ -71,8 +69,6 @@ export default function ResumeFeedback({ resumeId, token }) {
 
         setGenerating(true);
         setErrorMessage('');
-
-        // Do not clear existing feedback here.
 
         try {
             const result = await GenerateResumeFeedbackApi(
