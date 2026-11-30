@@ -4,14 +4,34 @@
 CareerConnect is a website that allows users to find jobs and recruiters to find employees easier.
 
 ### Features implemented
-- login and register
-- view and update your profile
-- view dummy job postings in home
+1. **User Authentication and Profile Management: Secure account access and management ofpersonal and professional information.**
+- Register and log in securely, with authentication and session management.
+- Create and edit a professional profile for both job seekers and recruiters.
+- Upload, replace, and manage resumes, and display uploaded resumes and profile
+information.
+2. **Job Search and Listings: Discovery of relevant job opportunities posted on the platform.**
+- Display available job opportunities drawn from recruiter postings.
+- Search and filter listings by keywords, location, or category.
+- View detailed job descriptions for each posting.
+3. **Job Application Submission and Tracking: End-to-end handling of a job seeker's applications.**
+- Apply to job postings and receive confirmation of successful submission.
+- Track application status through its full lifecycle (Applied, Under Review, Interview, Offered,
+Rejected).
+- Access a complete application history for past and ongoing applications.
+4. **Recruiter Dashboard and Job Posting Management: Centralized tools for recruiters to manage postings and candidates.**
+- Create, edit, archive, and manage job postings from one place.
+- View the applications received for each posting, with filters such as status or date.
+- Review candidates and update their application status.
 
-### Features almost done implementing
-- resume upload and display
-- google login
+5. **Notifications and Analytics: Timely updates and insight into job-search activity.**
+- Receive in-app notifications and reminders for application updates, interview invitations,
+upcoming deadlines, and recruiter actions.
+- View an analytics dashboard with application history, a status breakdown (pending,
+interview, rejected, etc.), and activity metrics such as applications submitted over time.
 
+6. **AI-Enhanced Features**:
+- auto apply jobs based on the selected resume
+- resume feedback based on the selected resume
 
 ## Team Members
 - Nicholas Pouliezos 40337451
@@ -85,19 +105,58 @@ Create `apps/client/.env.local` from `apps/client/.env.example` and set the API 
 ```env
 VITE_API_URL=https://localhost:3000
 VITE_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+VITE_FIREBASE_API_KEY=your-firebase-api-key
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-project-id
+VITE_FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=your-messaging-sender-id
+VITE_FIREBASE_APP_ID=your-firebase-app-id
+VITE_FIREBASE_VAPID_KEY=your-web-push-certificate-key-pair
 ```
 
 The client uses `VITE_API_URL` for all server requests. Restart the Vite client after changing environment variables.
 
+### Server Environment Setup
+
+```env
+DATABASE_URL="YOUR_DATABASE_URL"
+PORT=PORT_NUMBER
+TLS_KEY_PATH=PATH_TO_YOUR_TLS_KEY
+TLS_CERT_PATH=PATH_TO_YOUR_TLS_CERT
+HTTP_REDIRECT_PORT=REDIRECT_PORT_NUMBER
+SUPABASE_URL=SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY=SUPABASE_SERVICE_ROLE_KEY
+DEFAULT_PROFILE_IMAGE_URL=PUBLIC_URL_OF_PROFILE_DEFAULT_IMAGE
+PUBLIC_SERVER_URL=PUBLIC_URL_OF_SERVER
+PUBLIC_CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+GEMINI_MODEL=gemini-3.5-flash-lite
+
+# Firebase configuration for the server to use Firebase Admin SDK.
+FIREBASE_TYPE=service_account
+FIREBASE_PROJECT_ID=YOUR_FIREBASE_PROJECT_ID
+FIREBASE_PRIVATE_KEY_ID=YOUR_FIREBASE_PRIVATE_KEY_ID
+FIREBASE_PRIVATE_KEY="YOUR_FIREBASE_PRIVATE_KEY"
+FIREBASE_CLIENT_EMAIL="YOUR_FIREBASE_CLIENT_EMAIL"
+FIREBASE_CLIENT_ID="YOUR_FIREBASE_CLIENT_ID"
+FIREBASE_AUTH_URI="https://accounts.google.com/o/oauth2/auth"
+FIREBASE_TOKEN_URI="https://oauth2.googleapis.com/token"
+FIREBASE_AUTH_PROVIDER_X509_CERT_URL="https://www.googleapis.com/oauth2/v1/certs"
+FIREBASE_CLIENT_X509_CERT_URL="https://www.googleapis.com/robot/v1/metadata/x509/YOUR_FIREBASE_CLIENT_EMAIL"
+FIREBASE_UNIVERSE_DOMAIN="googleapis.com"
+
+# Number of days before a saved job deadline to send a reminder.
+SAVED_JOB_DEADLINE_REMINDER_DAYS=3
+
+# Email configuration for sending emails from the server.
+SENDGRID_API_KEY=SENDGRID_API_KEY
+SENDGRID_FROM_EMAIL=SENDGRID_FROM_EMAIL
+EMAIL_TEMPLATES_DIRECTORY=emails
+EMAIL_TEMPLATE_EXTENSION=.tsx
+```
+
 ## Proposed Features
-- Post a job onto the job board
-- Look through jobs board
-- Filter Jobs base on skills, location, title
-- Apply for job
-- Manage applications reject or accept applicants
-- apply roles to users
-- ai resume feature
-- more to come!
+- haven't thought any new ones!
 
 ## Google Sign-In Setup
 Google sign-in needs a Google OAuth Client ID on both the server and the client.
