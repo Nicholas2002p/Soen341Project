@@ -12,6 +12,9 @@ import './JobApplicationHistory.scss';
  * Job Application History
  * main page that displays the job application history
  * 
+ * - it contains the analytics
+ * - the job history
+ * 
  * @returns Job Application History Component
  */
 export default function JobApplicationHistory() {

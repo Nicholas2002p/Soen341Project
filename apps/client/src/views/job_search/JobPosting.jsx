@@ -6,6 +6,17 @@ import { GetJobHistory } from '../../utils/Api';
 import { useAuth } from '../../utils/Auth';
 import './JobPosting.scss';
 
+/**
+ * Job Posting
+ * 
+ * contains:
+ * - filters where it filters the content of the jobs
+ * - list of jobs in the style of post it notes
+ * 
+ * @param {Array} jobs
+ * @param setSelectedJob 
+ * @returns 
+ */
 export default function JobPosting({ jobs = [], setSelectedJob }) {
   const { token } = useAuth();
 

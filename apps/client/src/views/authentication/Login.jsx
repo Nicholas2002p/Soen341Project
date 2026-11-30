@@ -9,7 +9,11 @@ import GoogleSignIn from '../../components/Registration/google';
 import "./Registration.scss";
 
 /**
+ * Login
  * Displays the sign in for users
+ * - asks for the email password
+ * - google sign in
+ * - link to go to registration
  * @returns returns the sign in page
  */
 export default function Login() {
