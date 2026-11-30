@@ -54,15 +54,16 @@ export default function Registration() {
                         <input  type="checkbox" name="role" checked={checked} onChange={() => setChecked(prev => !prev)}/>
                     </div>
 
-                    <section>
-                        Already have an account?
-                        <Link id='cursor' to="/sign-in"> Sign in </Link>
-                    </section>
                     <span className="error-text">
                         {errorMessage}
                     </span>
                 
                     <button className="register-btn" onClick={() => {  RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, checked, setUser, navigate) } }> Register </button>
+                    
+                    <section>
+                        Already have an account?
+                        <Link id='cursor' to="/sign-in"> Sign in </Link>
+                    </section>
                 </section>
             </main>
         </section>
