@@ -27,6 +27,7 @@ import { SavedJobService } from '../application/services/SavedJobService.js';
 import { PdfTextExtractionService } from '../application/services/PdfTextExtractionService.js';
 import { GeminiAiService } from './ai/GeminiAiService.js';
 import { notificationService } from '../application/services/NotificationService.js';
+import { ResumeFeedbackService } from '../application/services/ResumeFeedbackService.js';
 import { ResumeAnalysisService } from '../application/services/ResumeAnalysisService.js';
 import { JobMatchingService } from '../application/services/JobMatchingService.js';
 import { AutoApplyService } from '../application/services/AutoApplyService.js';
@@ -100,6 +101,13 @@ const autoApplyService = new AutoApplyService(
   applicationService,
 );
 
+const resumeFeedbackService = new ResumeFeedbackService(
+    resumeService,
+    pdfTextExtractionService,
+    aiService,
+    resumeRepository
+);
+
 // Export the initialized services for use in other parts of the application
 export {
   userService,
@@ -114,6 +122,7 @@ export {
   pdfTextExtractionService,
   aiService,
   notificationService,
+  resumeFeedbackService,
   autoApplyService,
   userPreferenceService,
 };

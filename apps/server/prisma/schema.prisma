@@ -44,20 +44,20 @@ model User {
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime? @map("updated_at")
 
-  profile       Profile?
-  resumes       Resume[]
-  jobs          Job[]
-  applications  Application[]
-  savedJobs     SavedJob[]
-  notifications Notification[]
-  pushInstallations PushInstallation[]
-  preferences   UserPreference[]
-  salt          Salt?
-  sessions      Session[]
+  profile             Profile?
+  resumes             Resume[]
+  jobs                Job[]
+  applications        Application[]
+  savedJobs           SavedJob[]
+  notifications       Notification[]
+  pushInstallations   PushInstallation[]
+  salt                Salt?
+  sessions            Session[]
+  skillOnProfiles     SkillOnProfile[]
+  preferences         UserPreference[]
   passwordResetTokens PasswordResetToken[]
 
   @@map("Users")
-  skillOnProfiles SkillOnProfile[]
 }
 
 /// Stores hashed authentication tokens for active sessions.
@@ -98,8 +98,8 @@ model Salt {
   @@map("Salt")
 }
 
-model Skill{
-  skillId Int @id @default(autoincrement())@map("skillId")
+model Skill {
+  skillId Int    @id @default(autoincrement()) @map("skillId")
   skill   String @db.VarChar(50)
 
   skillOnProfiles SkillOnProfile[]
@@ -117,14 +117,12 @@ model Profile {
   phone      String? @db.VarChar(13)
   bio        String? @db.VarChar(250)
   location   String? @db.VarChar(100)
-  profileURL String?  @db.VarChar(500)
-
+  profileURL String? @db.VarChar(500)
 
   user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
 
   @@map("Profile")
 }
-
 
 /// saves the users resume 
 model Resume {
@@ -133,6 +131,9 @@ model Resume {
   fileName  String   @db.VarChar(255)
   fileURL   String?  @db.VarChar(500)
   createdAt DateTime @default(now()) @map("created_at")
+
+  aiFeedback            String?   @db.Text
+  aiFeedbackGeneratedAt DateTime?
 
   user         User          @relation(fields: [userId], references: [userId])
   applications Application[]
@@ -164,15 +165,15 @@ model Job {
   employmentType EmploymentType @map("employment_type")
   deadline       DateTime
   createdAt      DateTime       @default(now()) @map("created_at")
-  updatedAt     DateTime?       @default(now()) @map("updated_at")
-  archive       Boolean         @default(false)
-  company      Company       @relation(fields: [companyId], references: [companyId])
-  recruiter    User          @relation(fields: [recruiterId], references: [userId])
-  applications Application[]
-  savedJobs    SavedJob[]
+  updatedAt      DateTime?      @default(now()) @map("updated_at")
+  archive        Boolean        @default(false)
+  company        Company        @relation(fields: [companyId], references: [companyId])
+  recruiter      User           @relation(fields: [recruiterId], references: [userId])
+  applications   Application[]
+  savedJobs      SavedJob[]
+  skillOnJobs    SkillOnJob[]
 
   @@map("Job")
-  skillOnJobs SkillOnJob[]
 }
 
 ///The users application to a job
@@ -209,12 +210,12 @@ model SavedJob {
 
 /// A notification stored for a user and optionally delivered through FCM.
 model Notification {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    Int      @map("user_id")
-  type      String   @db.VarChar(100)
-  title     String   @db.VarChar(255)
-  body      String   @db.Text
-  data      Json     @default("{}")
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    Int       @map("user_id")
+  type      String    @db.VarChar(100)
+  title     String    @db.VarChar(255)
+  body      String    @db.Text
+  data      Json      @default("{}")
   readAt    DateTime? @map("read_at")
   createdAt DateTime  @default(now()) @map("created_at")
 
@@ -257,14 +258,14 @@ model UserPreference {
 model NotificationDelivery {
   id                String    @id @default(uuid()) @db.Uuid
   notificationId    String    @map("notification_id") @db.Uuid
-  installationId   String    @map("installation_id") @db.Text
+  installationId    String    @map("installation_id") @db.Text
   status            String    @default("pending") @db.VarChar(20)
   providerMessageId String?   @map("provider_message_id") @db.Text
   errorCode         String?   @map("error_code") @db.Text
   attemptedAt       DateTime? @default(now()) @map("attempted_at")
 
-  notification Notification      @relation(fields: [notificationId], references: [id], onDelete: Cascade)
-  installation PushInstallation  @relation(fields: [installationId], references: [installationId], onDelete: Cascade)
+  notification Notification     @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  installation PushInstallation @relation(fields: [installationId], references: [installationId], onDelete: Cascade)
 
   @@map("notification_deliveries")
 }
@@ -281,23 +282,20 @@ model ApplicationStatusHistory {
   @@map("ApplicationStatusHistory")
 }
 
-model SkillOnProfile{
-  id            Int      @id @default(autoincrement())
-  skillId       Int      @map("skillId")
-  userId        Int      @map("userId")
+model SkillOnProfile {
+  id      Int @id @default(autoincrement())
+  skillId Int @map("skillId")
+  userId  Int @map("userId")
 
   skill Skill @relation(fields: [skillId], references: [skillId])
-  user User @relation(fields: [userId], references: [userId])
-
-
+  user  User  @relation(fields: [userId], references: [userId])
 }
 
-model SkillOnJob{
-  id            Int       @id @default(autoincrement())
-  skillId       Int      @map("skillId")
-  jobId         Int      @map("jobId")
+model SkillOnJob {
+  id      Int @id @default(autoincrement())
+  skillId Int @map("skillId")
+  jobId   Int @map("jobId")
 
   skill Skill @relation(fields: [skillId], references: [skillId])
-  job Job @relation(fields: [jobId], references: [jobId])
-  
+  job   Job   @relation(fields: [jobId], references: [jobId])
 }

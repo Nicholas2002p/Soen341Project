@@ -538,6 +538,69 @@ export async function DeleteResumeApi(resumeId, setErrorMessage, token) {
 }
 
 /**
+ * Retrieves previously saved AI resume feedback.
+ *
+ * @param {number} resumeId
+ * @param {string} token
+ * @param {AbortSignal} signal
+ * @returns {Promise<string>} a promise that resolves to a object that contains a feedback string and timestamp
+ */
+export async function GetResumeFeedbackApi(resumeId, token, signal) {
+    const response = await fetch(
+        getApiUrl(`/api/resumes/${resumeId}/feedback`),
+        {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+            cache: 'no-store',
+            signal,
+        }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.message ?? 'Unable to load resume feedback.'
+        );
+    }
+
+    return data;
+}
+
+/**
+ * Generates or regenerates AI resume feedback.
+ * 
+ * @param {number} resumeId 
+ * @param {string} token 
+ * @param {AbortSignal} signal 
+ * @returns {Promise<string>} a promise that resolves to a object that contains a feedback string and timestamp
+ */
+export async function GenerateResumeFeedbackApi(resumeId, token, signal) {
+    const response = await fetch(
+        getApiUrl(`/api/resumes/${resumeId}/feedback`),
+        {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+            signal,
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || typeof data.feedback !== 'string') {
+        throw new Error(
+            data.message ?? 'Unable to generate resume feedback.'
+        );
+    }
+
+    return data;
+}
+
+/**
  *  takes the jobid and resume id 
  * @param {*} jobId 
  * @param {*} resumeId 

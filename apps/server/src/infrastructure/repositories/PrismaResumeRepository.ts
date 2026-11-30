@@ -3,9 +3,11 @@ import type { Resume as PrismaResume } from '../../generated/prisma/client.js';
 import type { CreateResumeData, IResumeRepository } from '../../application/interfaces/repositories/IResumeRepository.js';
 import type { Resume } from '../../domain/entities/Resume.js';
 import { getResumeFileType } from '../../domain/validation/ResumeFile.js';
+import type { ResumeFeedback } from '../../domain/entities/ResumeFeedback.js';
+import { ResumeNotFoundError } from '../../domain/errors/ResumeNotFoundError.js';
 
 export class PrismaResumeRepository implements IResumeRepository {
-    constructor(private readonly prisma: PrismaClient) {}
+    constructor(private readonly prisma: PrismaClient) { }
 
     // Convert a Prisma Resume record to a domain Resume entity.
     // The fileURL column holds the storage key of the file.
@@ -74,5 +76,55 @@ export class PrismaResumeRepository implements IResumeRepository {
         });
 
         return applications > 0;
+    }
+
+    //retrieve saved AI feedback for an owned resume.
+    async getFeedback(userId: number, resumeId: number): Promise<ResumeFeedback> {
+
+        const resume = await this.prisma.resume.findFirst({
+            where: {
+                resumeId,
+                userId,
+            },
+            select: {
+                aiFeedback: true,
+                aiFeedbackGeneratedAt: true,
+            },
+        });
+
+        if (!resume) {
+            throw new ResumeNotFoundError();
+        }
+
+        return {
+            feedback: resume.aiFeedback,
+            generatedAt: resume.aiFeedbackGeneratedAt,
+        };
+    }
+
+    //save newly generated AI feedback.
+    async saveFeedback(userId: number, resumeId: number, feedback: string): Promise<ResumeFeedback> {
+
+        const generatedAt = new Date();
+
+        const result = await this.prisma.resume.updateMany({
+            where: {
+                resumeId,
+                userId,
+            },
+            data: {
+                aiFeedback: feedback,
+                aiFeedbackGeneratedAt: generatedAt,
+            },
+        });
+
+        if (result.count === 0) {
+            throw new ResumeNotFoundError();
+        }
+
+        return {
+            feedback,
+            generatedAt,
+        };
     }
 }
