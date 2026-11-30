@@ -129,6 +129,37 @@ export async function LogOutApi(token) {
 }
 
 /**
+ * Gets the user that owns the session token, used to restore the session after a page refresh
+ * @param {*} token - the saved session token
+ * @returns the user, null if the session is no longer valid, or undefined if the server could not be reached
+ */
+export async function GetCurrentUserApi(token) {
+    try {
+        const response = await fetch(getApiUrl("/api/auth/me"), {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        // 401 means the session expired or was removed
+        if (response.status === 401) {
+            return null;
+        }
+
+        // Any other error (server starting, crash): keep the session and try again later
+        if (!response.ok) {
+            return undefined;
+        }
+
+        const data = await response.json();
+        return data.user ?? null;
+    } catch (error) {
+        console.error(error);
+        // The server could not be reached: keep the session and try again later
+        return undefined;
+    }
+}
+/**
  * Creates a bar minimum profile for the user
  * need to implement a way to delete User if profile creation fails
  * @param {*} fname 
@@ -677,15 +708,96 @@ export async function RegisterPushInstallationApi(token, installationId) {
     return true;
 }
 
-export async function UnregisterPushInstallationApi(token, installationId) {
+export async function UnregisterPushInstallationApi(token, installationId, options = {}) {
     const response = await fetch(
         getApiUrl(`/api/notifications/push/${encodeURIComponent(installationId)}`),
         {
             method: "DELETE",
             headers: { Authorization: `Bearer ${token}` },
+            ...options,
         },
     );
     return response.ok || response.status === 404;
+}
+
+export async function GetNotificationsApi(token) {
+    const response = await fetch(getApiUrl("/api/notifications"), {
+        headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (!response.ok) return [];
+
+    const data = await response.json();
+    return Array.isArray(data.notifications) ? data.notifications : [];
+}
+
+export async function CreateNotificationStreamTicketApi(token) {
+    const response = await fetch(getApiUrl("/api/notifications/stream-ticket"), {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) throw new Error(`Could not open notification stream (${response.status}).`);
+    return response.json();
+}
+
+export function GetNotificationStreamUrl(ticket) {
+    const streamUrl = new URL(getApiUrl("/api/notifications/stream"));
+    streamUrl.searchParams.set("ticket", ticket);
+    return streamUrl.toString();
+}
+
+export async function MarkNotificationReadApi(token, notificationId) {
+    const response = await fetch(
+        getApiUrl(`/api/notifications/${encodeURIComponent(notificationId)}`),
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ read: true }),
+        },
+    );
+    return response.ok;
+}
+
+export async function GetUserPreferenceApi(token, key) {
+    const response = await fetch(
+        getApiUrl(`/api/preferences/${encodeURIComponent(key)}`),
+        { headers: { Authorization: `Bearer ${token}` } },
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Could not load preference (${response.status}).`);
+
+    const data = await response.json();
+    return data.preference?.value ?? null;
+}
+
+export async function SetUserPreferenceApi(token, key, value) {
+    const response = await fetch(
+        getApiUrl(`/api/preferences/${encodeURIComponent(key)}`),
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ value }),
+        },
+    );
+    if (!response.ok) {
+        let message = `Could not update preference (${response.status}).`;
+        try {
+            const data = await response.json();
+            if (typeof data.message === "string") message = data.message;
+        } catch {
+            // Keep the status-based message when the server does not return JSON.
+        }
+        throw new Error(message);
+    }
+
+    const data = await response.json();
+    return data.preference?.value ?? null;
 }
 
 export async function SendTestNotificationApi(token) {
@@ -712,8 +824,55 @@ export async function SendTestNotificationApi(token) {
         }
         throw new Error(message);
     }
-
     return true;
+}
+
+export async function RequestPasswordResetApi(email) {
+    const response = await fetch(getApiUrl("/api/auth/forgot-password"), {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(data.message || "Password reset email could not be sent.");
+    }
+    return data.message;
+}
+
+export async function SendTestEmailApi(token) {
+    const response = await fetch(getApiUrl("/api/auth/test-email"), {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(data.message || "Test email could not be sent.");
+    }
+    return data.message;
+}
+
+export async function ResetPasswordApi(token, password) {
+    const response = await fetch(getApiUrl("/api/auth/reset-password"), {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ token, password }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(data.message || "Password could not be reset.");
+    }
+    return data.message;
 }
 
 /**
@@ -1108,10 +1267,36 @@ export async function GetAnalyticsApi(token) {
             return [];
         }
 
-        const data = await response.json();;
+        const data = await response.json();
         return data.analytics;
     } catch (error) {
         console.error(error);
         return [];
+    }
+}
+/**
+ * Returns the resume of the application
+ * /api/applications/:id/resume id of the application
+ * @returns a resume
+ */
+export async function GetResumeAsRecruiterApi(token, id) {
+    try {
+        const response = await fetch(getApiUrl(`/api/applications/${encodeURIComponent(id)}/resume`), {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        if (!response.ok) {
+            return null;
+        }
+
+        const blob = await response.blob();
+        return { url: URL.createObjectURL(blob), type: blob.type };
+    } catch (error) {
+        console.error(error);
+        return null;
     }
 }
