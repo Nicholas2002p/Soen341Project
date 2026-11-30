@@ -60,3 +60,23 @@
 - **Planning:** writing acceptance tests and setting up my task issues (1 hr)
 
 **Total: 16 hrs**
+
+
+
+## Sprint 4
+
+**Commits:** https://github.com/Nicholas2002p/Soen341Project/commits/sprint-4/?author=A-Hareth
+
+**Pull Requests:** https://github.com/Nicholas2002p/Soen341Project/pulls?q=is%3Apr+author%3AA-Hareth+label%3A%22sprint+4%22
+
+**Issues:** https://github.com/Nicholas2002p/Soen341Project/issues?q=is%3Aissue+assignee%3AA-Hareth+label%3A%22sprint+4%22
+
+### Activities
+- **Navbar profile display:** the navbar shows the signed in user's profile picture and name, linking to their profile page; the default picture loads correctly and newly uploaded pictures show right away; signed out users still see Sign in (#178, PR #177) (3 hrs)
+- **Navbar layout fixes:** added a divider between the account and Logout and right padding so Logout no longer touches the edge of the page (PR #177) (1 hr)
+- **Review fixes:** applied the design review comments (shared style helpers, semantic text elements) and kept the branch up to date with sprint-4 (PR #177) (1.5 hrs)
+- **Merge conflicts:** resolved the conflict with the notifications refactor (#170) in the navbar (0.5 hrs)
+- **Testing:** set up the local HTTPS environment and tested the navbar signed in, signed out and on the profile page, with screenshots for the review (1.5 hrs)
+- **Sprint feedback:** looked into the "timeline" feedback for the analytics dashboard and confirmed with the team what was missing (0.5 hrs)
+
+**Total: 8 hrs**
