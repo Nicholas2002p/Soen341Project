@@ -1,7 +1,17 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../utils/Auth';
 import {GetAnalyticsApi} from '../../utils/Api';
-import { Pie, PieChart } from 'recharts';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis
+} from 'recharts';
 
 import './Insight.scss';
 
@@ -27,14 +37,14 @@ export default function Analytics() {
   return (
     <section className='analytics'>
       <main className='main-analytics'>
-        {analytics && (
-          <>
-            <JobApplicationAnalytics byStatus={analytics.byStatus} />
+        <h2> Analytics </h2>
 
-            <p> <strong>Interview Rate</strong>: {analytics.interviewRate} </p>
-            <p> <strong>Applications submitted over time</strong>: {analytics.submittedOverTime?.length} </p>
-          </>
-        )}
+        {analytics && 
+          <div className='charts'>
+            <JobApplicationAnalytics byStatus={analytics.byStatus} />
+            <WeeklyApplicationsAnalytics analytics={analytics.submittedOverTime} />
+          </div>
+        }
       </main>
     </section>
   );
@@ -73,9 +83,9 @@ function JobApplicationAnalytics({ byStatus }) {
           />
         </PieChart>
       ) : (
-        <p>No applications yet.</p>
+        <p> No applications yet. </p>
       )}
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1rem' }}>
+      <ul className='legend'>
         {statuses.map((status) => (
           <li key={status.key} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <span aria-hidden="true" style={{ width: '0.8rem', height: '0.8rem', backgroundColor: status.color }} />
@@ -86,6 +96,43 @@ function JobApplicationAnalytics({ byStatus }) {
     </section>
   )
 };
+
+/**
+ * 
+ * for some reason, css margin right doesn't work so had to do inline
+ * from: https://recharts.github.io/en-US/examples/PieChartWithCustomizedLabel/
+ * @param {*} param0 
+ */
+function WeeklyApplicationsAnalytics({ analytics }) {
+  return (
+    <section className='weekly-applications-analytics'>
+      <h2> Weekly applications </h2>
+      {analytics.length > 0 ? (
+        <div className='weekly-applications-chart'>
+          <ResponsiveContainer width='100%' height='100%'>
+            <LineChart data={analytics} margin={{right: 40}}>
+              <CartesianGrid strokeDasharray='3 3' />
+              <XAxis dataKey='weekStart' />
+              <YAxis allowDecimals={false} />
+              <Tooltip />
+              <Line
+                type='monotone'
+                dataKey='count'
+                name='Applications'
+                stroke='#a1b6e4'
+                strokeWidth={2}
+                dot
+                activeDot={{ r: 6 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      ) : (
+        <p> No application history yet. </p>
+      )}
+    </section>
+  );
+}
 
 // HELPERS
 

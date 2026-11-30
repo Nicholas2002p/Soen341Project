@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../utils/Auth';
-import { GetProfileApi, GetSavedJobsApi, SendTestNotificationApi }from '../../utils/Api';
+import {
+  GetProfileApi,
+  GetSavedJobsApi,
+} from '../../utils/Api';
 import ProfileCard from '../../components/Profile/ProfileCard';
 import ProfileEdit from '../../components/Profile/ProfileEdit';
 import ResumeUpload from '../../components/Profile/ResumeUpload';
@@ -11,11 +14,11 @@ import './Profile.scss';
 
 /**
  * Profile
- * this displays the profile id card + profile edit + resume upload
+ * this displays the profile id card + profile edit + resume upload + ai resume feedback
  * 
  * @returns Profile component
  */
-export default function Profile({ setView }) {
+export default function Profile() {
   const { token, user } = useAuth();
   const [data, setData] = useState({});
   const [savedJobs, setSaveJobs] = useState([]); 
@@ -25,8 +28,6 @@ export default function Profile({ setView }) {
   const [profileURL, setProfileURL] = useState(null);
   const [role, setRole] = useState('ROLE');
   const [desc, setDesc] = useState(null);
-  const [notificationMessage, setNotificationMessage] = useState('');
-  const [sendingNotification, setSendingNotification] = useState(false);
   
   useEffect(() => {
     if (!token) return;
@@ -52,25 +53,9 @@ export default function Profile({ setView }) {
     getSavedJobs();
   }, [token, user?.role]);
 
-  const sendTestNotification = async () => {
-    setSendingNotification(true);
-    setNotificationMessage('');
-    try {
-      const sent = await SendTestNotificationApi(token);
-      setNotificationMessage(sent
-        ? 'Test notification sent.'
-        : 'Test notification could not be sent.');
-    } catch (error) {
-      console.error('Test notification failed:', error);
-      setNotificationMessage('Test notification could not be sent.');
-    } finally {
-      setSendingNotification(false);
-    }
-  };
-
   return (
     <main className="profilepage">
-      <Nav setView={setView} profileURL={profileURL} />
+      <Nav profileURL={profileURL} />
 
       <section className='profile'>
         <ProfileCard profileURL={profileURL} fname={fname} lname={lname} role={role} desc={desc} />
@@ -90,13 +75,6 @@ export default function Profile({ setView }) {
           { user?.role === "jobseeker" ? <SavedJobs savedJobs={savedJobs} /> : ""}
           
           <ResumeUpload />
-          <section className="notification-test">
-            <h2>Notifications</h2>
-            <button type="button" onClick={sendTestNotification} disabled={sendingNotification}>
-              {sendingNotification ? 'Sending...' : 'Send test notification'}
-            </button>
-            {notificationMessage && <p role="status">{notificationMessage}</p>}
-          </section>
         </section>
       </section>
     </main>

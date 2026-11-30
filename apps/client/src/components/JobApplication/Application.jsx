@@ -4,29 +4,31 @@ import {useState, useEffect} from 'react';
 import { useAuth } from '../../utils/Auth';
 import { useSavedJobs } from './ToggleSaveJob';
 
-export default function Application({ handleApply, selectedResumeId, setSelectedResumeId, alreadyApplied, jobId }) {
+/**
+ * Application
+ * asks which resume to apply with and then there's a button to apply
+ *  
+ * @returns 
+ */
+export default function Application({ handleApply, selectedResumeId, setSelectedResumeId, alreadyApplied, id }) {
   const [resumes, setResumes] = useState([]);
   const [errorMessage, setErrorMessage] = useState('');
   const { token } = useAuth();
-  const { isSaved, toggleSave } = useSavedJobs(jobId);
+  const { isSaved, toggleSave } = useSavedJobs(id);
 
-    useEffect(() => {
-      const getResumes = async () => {
-        if (alreadyApplied) return;
-        const data = await GetResumesApi(setErrorMessage, token);
-        if (!data) return;
-        setResumes(data);
-      };
-      getResumes();
-    }, [alreadyApplied, setResumes, token]);
+  useEffect(() => {
+    const getResumes = async () => {
+      if (alreadyApplied) return;
+      const data = await GetResumesApi(setErrorMessage, token);
+      if (!data) return;
+      setResumes(data);
+    };
+    getResumes();
+  }, [alreadyApplied, setResumes, token]);
 
-      
-
-return (
+  return (
     <div className="application">
-      {
-        alreadyApplied ? <> </>: <p className="">Select the resume you want to use to apply?</p>
-      }
+      { alreadyApplied ? <> </>: <p className=""> Select the resume you want to use to apply?</p> }
 
       {resumes.length === 0 ? (
         <p className="application-empty">No resumes uploaded yet go to profile to upload one.</p>
@@ -40,10 +42,10 @@ return (
         {alreadyApplied && <p className='applied-resume'> You've applied to this job! </p>}
         <button disabled={alreadyApplied || !selectedResumeId} onClick={() => { handleApply(); }}>Apply</button>
       
-        <p onClick={toggleSave} className='save-job'>
-          <div class={`left ${isSaved ? "saved": ""}`}></div>
-          <div class={`right ${isSaved ? "saved": ""}`}></div>
-        </p>
+        <div onClick={toggleSave} className='save-job'>
+          <div className={`left ${isSaved ? "saved": ""}`}></div>
+          <div className={`right ${isSaved ? "saved": ""}`}></div>
+        </div>
       </div>
     </div>
   );

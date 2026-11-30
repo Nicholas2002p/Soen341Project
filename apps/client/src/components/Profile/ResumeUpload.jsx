@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../utils/Auth';
 import { UploadResumeApi, GetResumesApi, DownloadResumeApi, DeleteResumeApi } from '../../utils/Api';
 import ResumePreview from './ResumePreview';
+import ResumeFeedback from './ResumeFeedback';
 import './ResumeUpload.scss';
 
 /**
@@ -48,6 +49,7 @@ export default function ResumeUpload() {
     const deleted = await DeleteResumeApi(resumeId, setErrorMessage, token);
     if (deleted) {
       setResumes((current) => current.filter((resume) => resume.id !== resumeId));
+      setOpenResumeId((current) => current === resumeId ? null : current);
       setSuccessMessage('Resume deleted.');
     }
   };
@@ -104,7 +106,19 @@ export default function ResumeUpload() {
                   </button>
                 </div>
 
-                {isOpen && <ResumePreview resume={resume} />}
+                {isOpen && (
+                  <>
+                    <ResumePreview resume={resume} />
+
+                    {resume.fileType === 'pdf' && (
+                      <ResumeFeedback
+                        key={`${resume.id}-${token}`}
+                        resumeId={resume.id}
+                        token={token}
+                      />
+                    )}
+                  </>
+                )}
               </li>
             );
           })}

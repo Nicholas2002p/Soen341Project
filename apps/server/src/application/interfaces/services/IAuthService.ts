@@ -33,8 +33,8 @@ export interface IAuthService {
     //login a user, returns the user and a session token
     login(email: string, password: string): Promise<AuthenticationResult>;
 
-    //login or register a user with a Google ID token, returns the user and a session token
-    loginWithGoogle(idToken: string): Promise<AuthenticationResult>;
+    //the role is only used when the Google account logs in for the first time (jobseeker by default)
+    loginWithGoogle(idToken: string, role?: UserRole): Promise<AuthenticationResult>;
 
     //logout a user, invalidates the session token
     logout(sessionToken: string): Promise<void>;
@@ -44,4 +44,12 @@ export interface IAuthService {
 
     //authenticate a user by their session token, returns the user or null if not found
     authenticate(sessionToken: string): Promise<PublicUser | null>;
+
+    requestPasswordReset(email: string): Promise<void>;
+
+    resetPassword(token: string, password: string): Promise<void>;
+
+    sendWelcomeEmail(email: string): Promise<void>;
+
+    sendTestEmail(email: string): Promise<void>;
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../utils/Auth';
 import { GetJobHistory } from '../../utils/Api';
@@ -53,15 +54,17 @@ function SavedJob({ job, applied }) {
   const date = new Date(job.deadline);
 
   return (
-    <li className='saved-job'> 
-      <p className='saved-job-deadline'> Deadline {date.toLocaleDateString()}: </p> 
-      <div className='saved-job-info'>
-        <p className='saved-job-title'> {job.title} </p>
-        <p className='saved-job-detail'> {job.company.name}, {job.location} </p> 
-      </div>
-      <div className='saved-job-application'>
-        {applied ? <p className="applied-job"> Applied </p> : <p> Not Applied </p> }
-      </div>
-    </li>
+    <Link to={`/job-application/${job.jobId}`}>
+      <li className='saved-job'> 
+        <p className='saved-job-deadline'> Deadline {date.toLocaleDateString()}: </p> 
+        <div className='saved-job-info'>
+          <p className='saved-job-title'> {job.title} </p>
+          <p className='saved-job-detail'> {job.company.name}, {job.location} </p> 
+        </div>
+        <div className='saved-job-application'>
+          {applied ? <p className="applied-job"> Applied </p> : <p> Not Applied </p> }
+        </div>
+      </li>
+    </Link>
   );
 }

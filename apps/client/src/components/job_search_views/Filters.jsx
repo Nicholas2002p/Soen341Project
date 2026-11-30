@@ -1,5 +1,6 @@
 import "./Filters.scss";
-import {employmentTypes, orderBy} from "../../utils/filterTypes";
+import {employmentTypes, orderBy, appliedOptions} from "../../utils/filterTypes";
+
 /**
  * Filters
  * column that shows every filter option possible for the job board
@@ -46,6 +47,12 @@ export default function Filters({ filters, setFilters }) {
           setFilters((prev) => ({ ...prev, minSalary }))
         }
       />
+      <AppliedFilter
+        value={filters.applied}
+        onChange={(applied) =>
+          setFilters((prev) => ({ ...prev, applied }))
+        }
+      />
     </section>
   );
 }
@@ -62,9 +69,10 @@ function Filter({ id, choices, selected, onToggle }) {
   return (
     <fieldset className="filter">
       <legend> Employment type </legend>
+      <p className="hint">Select all that apply.</p>
 
       {choices.map((choice) => (
-        <label key={choice.value}>
+        <label key={choice.value} className="option">
           <input
             type="checkbox"
             id={`${id}-${choice.value}`}
@@ -131,6 +139,33 @@ function SortFilter({ value, onChange }) {
           </option>
         ))}
       </select>
+    </fieldset>
+  );
+}
+
+/**
+ * radio group to filter by application status
+ * @param {*} value
+ * @param {*} onChange
+ * @returns the application status filter html
+ */
+function AppliedFilter({ value, onChange }) {
+  return (
+    <fieldset className="filter">
+      <legend> Application status </legend>
+
+      {appliedOptions.map((option) => (
+        <label key={option.value} className="option">
+          <input
+            type="radio"
+            name="applied"
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value)}
+          />
+          {option.label}
+        </label>
+      ))}
     </fieldset>
   );
 }

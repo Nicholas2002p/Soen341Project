@@ -1,10 +1,20 @@
+import { useState, useEffect } from "react";
+import { GetJobsApi } from "../../utils/Api";
+
 import JobPosting from "./JobPosting";
 import Nav from '../../components/Navigation/Nav';
 import SearchBar from "../../components/job_search_views/Search";
-import { useState, useEffect } from "react";
-import { GetJobsApi } from "../../utils/Api";
+
 import './JobSearch.scss';
-export default function JobSearch({ setView, setSelectedJob }) {
+
+/**
+ * Job Search
+ * 
+ * contains the search bar and the job posting where it has the job board
+ * @param {Function} setSelectedJob 
+ * @returns 
+ */
+export default function JobSearch({ setSelectedJob }) {
   const [jobs, setJobs] = useState([]);
 
   useEffect(() => {
@@ -18,11 +28,11 @@ export default function JobSearch({ setView, setSelectedJob }) {
 
   return (
     <section>
-      <Nav setView={setView} />      
+      <Nav />      
  
       <main className="search-job">
         <SearchBar setJobs={setJobs} />
-        <JobPosting jobs={jobs} setSelectedJob ={setSelectedJob } setView={setView}/>
+        <JobPosting jobs={jobs} setSelectedJob={setSelectedJob} />
       </main>
     </section>
   );
