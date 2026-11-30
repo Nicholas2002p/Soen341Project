@@ -542,7 +542,7 @@ export async function DeleteResumeApi(resumeId, setErrorMessage, token) {
  * @param {number} resumeId
  * @param {string} token
  * @param {AbortSignal} signal
- * @returns {Promise<string>} a promise that resolves to a string
+ * @returns {Promise<string>} a promise that resolves to a object that contains a feedback string and timestamp
  */
 export async function GetResumeFeedbackApi(resumeId, token, signal) {
     const response = await fetch(
@@ -574,7 +574,7 @@ export async function GetResumeFeedbackApi(resumeId, token, signal) {
  * @param {number} resumeId 
  * @param {string} token 
  * @param {AbortSignal} signal 
- * @returns {Promise<string>} a promise that resolves to a string
+ * @returns {Promise<string>} a promise that resolves to a object that contains a feedback string and timestamp
  */
 export async function GenerateResumeFeedbackApi(resumeId, token, signal) {
     const response = await fetch(
