@@ -35,15 +35,15 @@ export default function ResumeFeedback({ resumeId, token }) {
                     controller.signal
                 );
 
-                if (!controller.signal.aborted) {
-                    setFeedback(result.feedback);
-                    setGeneratedAt(result.generatedAt);
-                }
+                if (controller.signal.aborted) return;
+
+                setFeedback(result.feedback);
+                setGeneratedAt(result.generatedAt);
 
             } catch (error) {
-                if (!controller.signal.aborted) {
-                    setErrorMessage(error.message);
-                }
+                if (controller.signal.aborted) return;
+
+                setErrorMessage(error.message);
 
             } finally {
                 if (!controller.signal.aborted) {
