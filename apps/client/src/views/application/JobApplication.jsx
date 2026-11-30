@@ -8,6 +8,12 @@ import Application from '../../components/JobApplication/Application';
 
 import './JobApplication.scss';
 
+/**
+ * Job Application
+ * Menu in which shows the chosen resume and the details of the job posting
+ * 
+ * @params job - job object containing all of the information for a job
+ */
 export default function JobApplication({ job }) {
   const navigate = useNavigate();
   const { jobId } = useParams();
@@ -38,7 +44,9 @@ export default function JobApplication({ job }) {
 
 
   /**
-   * on submition calls api to apply for job and sets boolean to true so they can not apply again if successful
+   * on submission 
+   *  calls api to apply for job 
+   *  sets boolean to true so they can not apply again if successful
    */
   const handleApply = async () => {
       const success = await ApplyForJob(jobId, selectedResumeId, token);

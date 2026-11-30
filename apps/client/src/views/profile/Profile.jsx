@@ -14,7 +14,7 @@ import './Profile.scss';
 
 /**
  * Profile
- * this displays the profile id card + profile edit + resume upload
+ * this displays the profile id card + profile edit + resume upload + ai resume feedback
  * 
  * @returns Profile component
  */

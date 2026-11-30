@@ -4,6 +4,12 @@ import {useState, useEffect} from 'react';
 import { useAuth } from '../../utils/Auth';
 import { useSavedJobs } from './ToggleSaveJob';
 
+/**
+ * Application
+ * asks which resume to apply with and then there's a button to apply
+ *  
+ * @returns 
+ */
 export default function Application({ handleApply, selectedResumeId, setSelectedResumeId, alreadyApplied, id }) {
   const [resumes, setResumes] = useState([]);
   const [errorMessage, setErrorMessage] = useState('');

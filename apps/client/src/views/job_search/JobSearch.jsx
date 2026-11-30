@@ -7,6 +7,13 @@ import SearchBar from "../../components/job_search_views/Search";
 
 import './JobSearch.scss';
 
+/**
+ * Job Search
+ * 
+ * contains the search bar and the job posting where it has the job board
+ * @param {Function} setSelectedJob 
+ * @returns 
+ */
 export default function JobSearch({ setSelectedJob }) {
   const [jobs, setJobs] = useState([]);
 
