@@ -7,6 +7,7 @@ CareerConnect is a website that allows users to find jobs and recruiters to find
 - login and register
 - view and update your profile
 - view dummy job postings in home
+- AI resume feedback
 
 ### Features almost done implementing
 - resume upload and display
@@ -37,6 +38,8 @@ CareerConnect is a website that allows users to find jobs and recruiters to find
    - bcrypt
    ### test
    - node Test
+   ### AI
+   - Google Gemini API
 
 ## Setup Instructions
 ### Database Setup
@@ -96,7 +99,6 @@ The client uses `VITE_API_URL` for all server requests. Restart the Vite client 
 - Apply for job
 - Manage applications reject or accept applicants
 - apply roles to users
-- ai resume feature
 - more to come!
 
 ## Google Sign-In Setup
@@ -159,3 +161,30 @@ PUBLIC_SERVER_URL=https://localhost:3000
 
 The certificate and private key are local development files and must not be committed. Open the API at `https://localhost:3000`.
 `PUBLIC_SERVER_URL` is used by the server when returning relative profile picture paths. Absolute profile picture URLs are returned unchanged.
+
+## Gemini AI API setup
+
+This application uses Gemini API to provide AI generated resume feedback
+
+### Create a Gemini API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/).
+2. Sign in with your Google account.
+3. Navigate to [API Keys](https://aistudio.google.com/api-keys).
+4. Click `Create API Key`.
+5. Select an existing Google Cloud project or create a new one.
+6. Copy the generated API key.
+
+
+### Server Environment Setup
+
+Add the following environment variables to `apps/server/.env`:
+
+```env
+GEMINI_API_KEY=your-api-key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Replace `your-api-key` with the API key generated in Google AI Studio.
+
+Do not share your API key or commit your `.env` file to GitHub.
