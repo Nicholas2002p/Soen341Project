@@ -44,6 +44,7 @@
   height: 100%;
   font-size: 20px;
   line-height: 1.5;
+  line-break: anywhere;
 }
 
 .profile-card-information img {
@@ -57,4 +58,17 @@
 .card-name {
   font-size: 25px;
   margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.card-role {
+  display: flex;
+  align-items: center;
+  
+  padding: 0;
+  gap: 10px;
+
+  p {
+    margin: 0;
+  }
 }

@@ -19,8 +19,8 @@ export default function GoogleSignIn({ setToken, setUser }) {
   };
 
   return (
-    <div>
-      <GoogleLogin onSuccess={handleLogin} onError={handleError} />
+    <div className="google-signin">
+      <GoogleLogin onSuccess={handleLogin} onError={handleError} shape="circle" size="large" />
       {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );

@@ -49,31 +49,32 @@ export default function Login() {
         <section className="registration">
             <main className="loginbox">
                 <h2>Login</h2>
-                <section className='reg-inside'>
+                <section className='reg-inside login-form'>
+                    <section className='login-form-inside'>
+                        <div className='password'>
+                            <label htmlFor="email">Email:</label>
+                            <input className='registration-input' type="text " name="email" maxLength="50" onChange={(e) => { setEmail(e.target.value) }} />
+                        </div>
 
-                    <div className='password'>
-                        <label htmlFor="email">Email:</label>
-                        <input className='registration-input' type="text " name="email" maxLength="50" onChange={(e) => { setEmail(e.target.value) }} />
-                    </div>
+                        <Password labelName={"Password"} passwordType={passwordType} passwordType2={passwordType2} setPasswordType={setPasswordType} setPasswordType2={setPasswordType2} setPassword={setPassword} />
+                        <button type="button" className="cursor forgot-password" onClick={requestForgotPassword} disabled={sendingForgotPassword}>
+                            {sendingForgotPassword ? 'Sending...' : 'Forgot password?'}
+                        </button>
+                        {forgotPasswordMessage && <span className="error-text" role="status">{forgotPasswordMessage}</span>}
+                    </section>
+                    <button className="register-btn" onClick={() => { RegisterUser(password, setErrorMessage, email, setToken, setUser, navigate) }}> Log in </button>
 
-                    <Password labelName={"Password"} passwordType={passwordType} passwordType2={passwordType2} setPasswordType={setPasswordType} setPasswordType2={setPasswordType2} setPassword={setPassword} />
-
+                    <GoogleSignIn setToken={setToken} setUser={setUser}  />
                     <section>
                         Don't have an account?
                         
-                        <Link className="cursor" to='/registration'> Register </Link>
+                        <Link id="cursor" to='/registration'> Register </Link>
                     </section>
-                    <button type="button" className="cursor" onClick={requestForgotPassword} disabled={sendingForgotPassword}>
-                        {sendingForgotPassword ? 'Sending...' : 'Forgot password?'}
-                    </button>
-                    {forgotPasswordMessage && <span className="error-text" role="status">{forgotPasswordMessage}</span>}
 
                     <span className="error-text">
                         {errorMessage}
                     </span>
 
-                    <button className="register-btn" onClick={() => { RegisterUser(password, setErrorMessage, email, setToken, setUser, navigate) }}> Log in </button>
-                    <GoogleSignIn setToken={setToken} setUser={setUser}  />
                 </section>
             </main>
         </section>

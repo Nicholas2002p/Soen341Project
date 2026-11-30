@@ -1,3 +1,5 @@
+import { HiOutlineDocumentMagnifyingGlass } from "react-icons/hi2";
+import { FaSuitcase } from "react-icons/fa";
 import './ProfileCard.scss';
 
 /**
@@ -27,7 +29,10 @@ export default function ProfileCard({ profileURL, fname, lname, role, desc }) {
           <img src={profileURL === "/uploads/profile-pictures/profile_default.jpg" ? "https://localhost:3000/uploads/profile-pictures/profile_default.jpg" : profileURL} alt="" />
           <section className='profile-card-information-text'>
             <p className="card-name"> {lname}, {fname} </p>
-            <p className="card-role"> {userRole} </p>
+            <div className='card-role'>
+              { userRole === "Recruiter" ? <HiOutlineDocumentMagnifyingGlass /> :  <FaSuitcase />}
+              <p> {userRole} </p>
+            </div>
             <p className="card-description"> {desc} </p>
           </section>
         </section>

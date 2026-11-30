@@ -10,23 +10,19 @@ export default function Application({ handleApply, selectedResumeId, setSelected
   const { token } = useAuth();
   const { isSaved, toggleSave } = useSavedJobs(id);
 
-    useEffect(() => {
-      const getResumes = async () => {
-        if (alreadyApplied) return;
-        const data = await GetResumesApi(setErrorMessage, token);
-        if (!data) return;
-        setResumes(data);
-      };
-      getResumes();
-    }, [alreadyApplied, setResumes, token]);
+  useEffect(() => {
+    const getResumes = async () => {
+      if (alreadyApplied) return;
+      const data = await GetResumesApi(setErrorMessage, token);
+      if (!data) return;
+      setResumes(data);
+    };
+    getResumes();
+  }, [alreadyApplied, setResumes, token]);
 
-      
-
-return (
+  return (
     <div className="application">
-      {
-        alreadyApplied ? <> </>: <p className="">Select the resume you want to use to apply?</p>
-      }
+      { alreadyApplied ? <> </>: <p className=""> Select the resume you want to use to apply?</p> }
 
       {resumes.length === 0 ? (
         <p className="application-empty">No resumes uploaded yet go to profile to upload one.</p>
