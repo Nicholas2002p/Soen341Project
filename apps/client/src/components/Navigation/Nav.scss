@@ -58,16 +58,17 @@ nav {
 // =========================== PROFILE PICTURE + NAME ===========================
 
 .account .account-profile {
-  display: flex;
-  align-items: center;
+  @include style.flex-align-justify(center, null);
   gap: 8px;
   white-space: nowrap;
 
+  p {
+    margin: 0;
+  }
+
   img {
-    width: 40px;
-    height: 40px;
+    @include style.width-height(40px, 40px);
     padding: 0;
-    border-radius: 50%;
     object-fit: cover;
   }
 }

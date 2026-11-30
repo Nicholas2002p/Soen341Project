@@ -93,7 +93,7 @@ function ProfileLink({ token, profileURL }) {
   return (
     <Link to="/profile" className="account-profile">
       {picture && <img src={toImageUrl(picture)} alt="" />}
-      <span>{name}</span>
+      <p>{name}</p>
     </Link>
   );
 }
