@@ -33,3 +33,4 @@ pair programming(2 hrs)
 made new filter(1.5 hrs)
 ui changes (1.5 hrs)
 Meeting logs
+code review
