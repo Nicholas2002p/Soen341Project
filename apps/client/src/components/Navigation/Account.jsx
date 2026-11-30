@@ -6,6 +6,7 @@ import { GetProfileApi, LogOutApi } from "../../utils/Api";
 import { getApiUrl } from "../../utils/apiConfig";
 import { UnregisterStoredPushInstallation } from "../Notifications/NotificationToggle";
 import NotificationCenter from "../Notifications/NotificationCenter";
+import AutoApply from "../job_search_views/AutoApply";
 
 /**
  * Account
@@ -51,6 +52,7 @@ function SignIn() {
 function SignedIn({ navigate, setToken, token, profileURL }) {
   return (
     <>
+      <AutoApply />
       <NotificationCenter token={token} />
       <ProfileLink token={token} profileURL={profileURL} />
       <a onClick={async () => {
