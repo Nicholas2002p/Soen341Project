@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router';
 import { useState } from 'react';
 import Password from '../../components/Registration/Password';
 import { useAuth } from '../../utils/Auth';
@@ -8,10 +9,10 @@ import "./Registration.scss";
 
 /**
  * Displays the registration for users
- * @param {function} setView 
  * @returns the registration page
  */
-export default function Registration({ setView }) {
+export default function Registration() {
+    const navigate = useNavigate();
     const [fname, setFName] = useState('');
     const [lname, setLName] = useState('');
     const [email, setEmail] = useState('');
@@ -54,16 +55,17 @@ export default function Registration({ setView }) {
                         <input  type="checkbox" name="role" checked={checked} onChange={() => setChecked(prev => !prev)}/>
                     </div>
 
-                    <section>
-                        Already have an account?
-                        <a className='cursor' onClick={() => { setView("sign-in") }}> Sign In </a>
-                    </section>
                     <span className="error-text">
                         {errorMessage}
                     </span>
                 
-                    <button className="register-btn" onClick={() => {  RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, setView, checked, setUser) } }> Register </button>
-                    <GoogleSignIn setToken={setToken} setUser={setUser} setView={setView} role={checked ? "recruiter" : "jobseeker"} />
+                    <button className="register-btn" onClick={() => {  RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, checked, setUser, navigate) } }> Register </button>
+                    <GoogleSignIn setToken={setToken} setUser={setUser} role={checked ? "recruiter" : "jobseeker"} />
+                    
+                    <section>
+                        Already have an account?
+                        <Link id='cursor' to="/sign-in"> Sign in </Link>
+                    </section>
                 </section>
             </main>
         </section>
@@ -81,9 +83,8 @@ export default function Registration({ setView }) {
  * @param {string} email 
  * @param {functio} setToken 
  * @param {string} token 
- * @param {functio} setView 
- */          
-async function RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, setView, checked, setUser) { 
+ */ 
+async function RegisterUser(password, confirmPass, setErrorMessage, fname, lname, email, setToken, checked, setUser, navigate) { 
     if (email.trim() === "") setErrorMessage("Email is required");
 
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setErrorMessage("Please enter a valid email address");
@@ -103,7 +104,7 @@ async function RegisterUser(password, confirmPass, setErrorMessage, fname, lname
         setErrorMessage("");
         const allGood = await RegisterApi(fname, lname, email, password, setErrorMessage, setToken, role, setUser);
         if(allGood) {
-            setView("profile");
+            navigate("/");
         };
     }
 }

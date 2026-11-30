@@ -1,14 +1,16 @@
+import { useNavigate } from 'react-router';
 import { useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 import { GoogleLogInApi } from "../../utils/Api";
 
-export default function GoogleSignIn({ setToken, setUser, setView, role }) {
+export default function GoogleSignIn({ setToken, setUser, role }) {
+  const navigate = useNavigate();
   const [error, setError] = useState(null);
 
   const handleLogin = async (googleData) => {
     setError(null);
     const allGood = await GoogleLogInApi(googleData.credential, setError, setToken, setUser, role);
-    if (allGood) setView("profile");
+    if (allGood) navigate("/");
   };
 
   const handleError = (error) => {
@@ -17,8 +19,8 @@ export default function GoogleSignIn({ setToken, setUser, setView, role }) {
   };
 
   return (
-    <div>
-      <GoogleLogin onSuccess={handleLogin} onError={handleError} />
+    <div className="google-signin">
+      <GoogleLogin onSuccess={handleLogin} onError={handleError} shape="circle" size="large" />
       {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
