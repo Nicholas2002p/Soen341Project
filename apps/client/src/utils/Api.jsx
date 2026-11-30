@@ -588,7 +588,7 @@ export async function GenerateResumeFeedbackApi(resumeId, token, signal) {
         }
     );
 
-    const data = await response.json().catch(() => ({}));
+    const data = await response.json();
 
     if (!response.ok || typeof data.feedback !== 'string') {
         throw new Error(
