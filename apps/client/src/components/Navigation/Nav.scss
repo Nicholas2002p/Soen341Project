@@ -10,7 +10,7 @@ nav {
   @include style.flex-align-justify(center, space-between);
   background-color: style.$main-blue;
   font-size: 20px;
-  padding-left: 20px;
+  padding: 0 20px;
 }
 
 .logo {
