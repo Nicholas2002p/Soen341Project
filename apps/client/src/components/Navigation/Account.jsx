@@ -4,6 +4,7 @@ import { googleLogout } from "@react-oauth/google";
 import { LogOutApi } from "../../utils/Api";
 import { UnregisterStoredPushInstallation } from "../Notifications/NotificationToggle";
 import NotificationCenter from "../Notifications/NotificationCenter";
+import AutoApply from "../job_search_views/AutoApply";
 
 /**
  * Account
@@ -49,6 +50,7 @@ function SignIn() {
 function SignedIn({ navigate, setToken, token }) {
   return (
     <>
+      <AutoApply />
       <NotificationCenter token={token} />
       <a onClick={async () => {
         await UnregisterStoredPushInstallation(token);
