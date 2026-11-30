@@ -44,17 +44,17 @@ model User {
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime? @map("updated_at")
 
-  profile           Profile?
-  resumes           Resume[]
-  jobs              Job[]
-  applications      Application[]
-  savedJobs         SavedJob[]
-  notifications     Notification[]
-  pushInstallations PushInstallation[]
-  salt              Salt?
-  sessions          Session[]
-  skillOnProfiles   SkillOnProfile[]
-  preferences   UserPreference[]
+  profile             Profile?
+  resumes             Resume[]
+  jobs                Job[]
+  applications        Application[]
+  savedJobs           SavedJob[]
+  notifications       Notification[]
+  pushInstallations   PushInstallation[]
+  salt                Salt?
+  sessions            Session[]
+  skillOnProfiles     SkillOnProfile[]
+  preferences         UserPreference[]
   passwordResetTokens PasswordResetToken[]
 
   @@map("Users")
