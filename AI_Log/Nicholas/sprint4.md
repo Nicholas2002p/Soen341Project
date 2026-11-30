@@ -10,4 +10,4 @@ Decision: Indicate whether the AI output was:
 - Modified before use
     i didnt like the icons it put beside the text, it is subjecte some people would like it others would not. and i change some of the colors too. I didnt like how it dsiplayed the title, as it did not match the style of the website. the only thing that was kept was the box effect and the checkmark.  (shown in an image in pr 171 the final result )
 
-Reflection: I learned absolutly nothing  just did it because ta asked us too
+Reflection: I learned that it can generate ui, but i rather search printest or other website for more unique and fun designs
