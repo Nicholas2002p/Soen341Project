@@ -1,0 +1,21 @@
+@use "../../utils/style" as style;
+
+.history-job-application {
+  width: 100%;
+  min-height: 100vh;
+  background-color: style.$off-white;
+}
+
+.history {
+  @include style.flex-dir(row);
+  height: 90vh;
+  padding: 10px;
+}
+
+.history-applications {
+  @include style.flex-dir-align(column, center);
+  flex: 4;
+  padding-top: 2em;
+  gap: 1em;
+  overflow-y: scroll;
+}

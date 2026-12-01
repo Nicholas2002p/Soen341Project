@@ -1,0 +1,130 @@
+@use "sass:list";
+@use "../../utils/style" as style;
+
+// =========================== JOB SEARCH ===========================
+
+.job-search {
+  flex: 4;
+  @include style.width-height(none, 100%);
+  @include style.flex-dir(column);
+  
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 30px;
+  border-top: style.$black-border;
+  
+  h2 {
+    font-size: 35px;
+  }
+}
+
+.job-board {
+  @include style.flex-align-justify(none, center);
+  background-color: style.$job-board-color;
+  border: 4mm ridge black;
+  
+  flex: 1;
+  flex-wrap: wrap;
+  
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+
+  min-height: 700px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.empty-job-board {
+  @include style.flex-align-justify(center, center);
+  background-color: style.$job-board-color;
+  border: 4mm ridge black;
+  
+  flex: 1;
+  color: rgb(66, 13, 13);
+  font-size: 40px;
+
+  min-height: 700px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.job {
+  margin: 10px;
+  @include style.width-height(45%, 400px);
+  @include style.flex-dir(column);
+  
+  font-size: 20px;
+  text-wrap: wrap;
+  word-break: break-word;
+  
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 30px;
+
+  color: black;
+  
+  position: relative;
+  box-shadow: 3px 3px 10px black;
+
+  p {
+    margin: 0;
+  }
+}
+
+// REFERENCE: https://sass-lang.com/documentation/at-rules/control/for/, https://sass-lang.com/documentation/values/lists/
+@for $i from 1 to 6 {
+  .job:nth-child(6n + #{$i}) {
+    background-color: list.nth(style.$post-it-colors, $i);
+  }
+}
+
+.pin {
+  @include style.width-height(10px, 10px);
+  border-radius: 20px;
+  border: style.$black-border;
+  position: absolute;
+  right: 50%;
+  top: 10px;
+  box-shadow: 0px 0px 5px black, inset 0em 0 0.2em olive;
+}
+
+.job:visited {
+  color: black;
+}
+
+.job-title {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.job-recruiter {
+  font-size: 20px;
+}
+
+.job-description {
+  padding-top: 20px;
+  line-height: 1.25;
+}
+
+.requirements {
+  @include style.flex-align-justify(start, none);
+  list-style-type: none;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 0;
+
+  li {
+    border: style.$black-border;
+    padding: 5px;
+    border-radius: 20px;
+  }
+}
+.job-search {
+  .stack {
+    @include style.flex-align-justify(center, none);
+    flex-direction: column; 
+    margin-top: 32px;
+    margin-bottom: 32px;
+    gap: 16px;
+  }
+}

@@ -1,0 +1,6 @@
+@use "../../utils/style" as style;
+
+.job-posting {
+  @include style.flex-dir(row);
+  @include style.width-height(none, 100%);
+}

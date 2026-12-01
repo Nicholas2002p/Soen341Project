@@ -1,0 +1,38 @@
+@use "../../utils/style" as style;
+
+// =========================== HOME ===========================
+
+.homepage {
+  @include style.width-height(none, 100vh);
+  @include style.flex-dir(column);
+}
+
+.home {
+  @include style.flex-dir(column);
+  background-color: style.$off-white;
+  flex: 4;
+}
+
+.get-started {
+  padding: 10px;
+  @include style.flex-dir(column);
+  position: relative;
+  display: none;
+}
+
+.get-started-text {
+  @include style.flex-dir(column);
+  align-items: center;
+  padding-top: 20px;
+}
+
+.arrow-down {
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+
+  background: none;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}

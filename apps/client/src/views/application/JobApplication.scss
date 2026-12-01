@@ -1,0 +1,46 @@
+@use "../../utils/style" as style;
+
+.job-application {
+  @include style.flex-align-justify(center, center);
+  @include style.width-height(none, 100%);
+  background-color: style.$off-white;
+  height: 100%;
+}
+
+.exit-main-job-application {
+  margin: 0;
+  position: absolute;
+  cursor: pointer;
+  font-size: 30px;
+  top: 10px;
+  right: 10px;
+}
+
+.main-job-application {
+  @include style.width-height(95%, 95%);
+  @include style.flex-dir(row);
+  position: relative;
+  background-color: rgb(241, 244, 246);
+  gap: 10px;
+  border: style.$black-border;
+}
+
+.resume-application {
+  @include style.flex-dir(column);
+  flex: 1;
+  margin: 1em;
+}
+
+.resume-application h2 {
+  background-color: style.$main-blue;
+  border: style.$black-border;
+  text-align: center;
+  font-size: 35px;
+  margin-top: 20px;
+}
+
+.job-display {
+  @include style.flex-align-justify(center, center);
+  flex: 1;
+  border-left: style.$black-border;
+}

@@ -1,0 +1,118 @@
+@use "../../utils/style" as style;
+
+// =========================== RESUME UPLOAD ===========================
+
+.resume-upload {
+  @include style.flex-dir(column);
+  flex: 1;
+  font-size: 25px;
+  padding: 10px;
+  gap: 20px;
+}
+
+.resume-upload h2 {
+  margin: 0;
+  border: style.$black-border;
+  text-align: center;
+  background-color: style.$main-blue;
+}
+
+.resume-upload img {
+  @include style.width-height(75%, none);
+  align-self: center;
+}
+
+.resume-upload-button {
+  @include style.width-height(auto, 36px);
+  @include style.flex-align-justify(center, center);
+  padding: 0 16px;
+  white-space: nowrap;
+  background-color: style.$button-color;
+
+  align-self: center;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.resume-upload-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.resume-upload-input {
+  align-self: center;
+  font-size: 16px;
+}
+
+
+.resume-error {
+  margin: 0;
+  color: red;
+  font-size: 16px;
+  text-align: center;
+}
+
+.resume-success {
+  margin: 0;
+  color: green;
+  font-size: 16px;
+  text-align: center;
+}
+
+.resume-empty {
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.resume-list {
+  @include style.flex-dir(column);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-item {
+  @include style.flex-align-justify(center, flex-start);
+  gap: 10px;
+  padding: 6px;
+  border: style.$black-border;
+  font-size: 16px;
+}
+
+.resume-date {
+  color: gray;
+  font-size: 14px;
+}
+
+.resume-item button {
+  background-color: style.$button-color;
+  cursor: pointer;
+}
+.resume-list-title {
+  margin: 0;
+  font-size: 20px;
+  border-bottom: style.$black-border;
+}
+
+.resume-entry {
+  @include style.flex-dir(column);
+  gap: 6px;
+}
+
+.resume-item .resume-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resume-item .resume-name:hover {
+  text-decoration: underline;
+}

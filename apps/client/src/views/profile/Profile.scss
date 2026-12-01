@@ -1,0 +1,21 @@
+@use "../../utils/style" as style;
+
+// =========================== RESUME UPLOAD ===========================
+
+.profilepage {
+  @include style.width-height(100%, 100%);
+  @include style.flex-dir(column);
+}
+
+.profile {
+  @include style.flex-dir(row);
+  flex: 1;
+  min-height: 0;
+}
+
+.profile-modifications {
+  @include style.flex-dir(column);
+  flex: 1;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+}
