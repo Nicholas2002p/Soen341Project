@@ -153,11 +153,11 @@ SAVED_JOB_DEADLINE_REMINDER_DAYS=3
 # Email configuration for sending emails from the server.
 SENDGRID_API_KEY=SENDGRID_API_KEY
 SENDGRID_FROM_EMAIL=SENDGRID_FROM_EMAIL
-EMAIL_TEMPLATES_DIRECTORY=emails
-EMAIL_TEMPLATE_EXTENSION=.tsx
 GEMINI_API_KEY=your-api-key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
+
+Email templates are compiled into `apps/server/dist/emails` by the server build. The server uses the source `.tsx` templates during development and the compiled `.js` templates in production; custom template directory or extension settings can be supplied with `EMAIL_TEMPLATES_DIRECTORY` and `EMAIL_TEMPLATE_EXTENSION`.
 
 ## Proposed Features
 - haven't thought any new ones!
